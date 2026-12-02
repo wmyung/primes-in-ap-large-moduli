@@ -8,6 +8,15 @@ authors:
     email: wmyung@snu.ac.kr
     affiliation: "Department of Neuropsychiatry, Seoul National University Bundang Hospital, 82 Gumi-ro, 173beon-gil, Bundang-gu, Seongnam 13620, Republic of Korea"
 repository-code: "https://github.com/wmyung/primes-in-ap-large-moduli"
+url: "https://zenodo.org/records/24753126"
+doi: "10.5281/zenodo.24753125"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24753125"
+    description: "Concept DOI representing all versions on Zenodo"
+  - type: doi
+    value: "10.5281/zenodo.24753126"
+    description: "Version-specific DOI for release v1.0.1 on Zenodo"
 license-url: "https://github.com/wmyung/primes-in-ap-large-moduli/blob/main/LICENSE"
 keywords:
   - primes in arithmetic progressions

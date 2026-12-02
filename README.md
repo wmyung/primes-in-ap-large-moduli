@@ -1,12 +1,13 @@
 # Primes in Arithmetic Progressions to Large Moduli Beyond 21/40 (Fixed Residue) and Beyond 1/2 with Uniform Residue Classes
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24753125.svg)](https://doi.org/10.5281/zenodo.24753125)
 [![License: MIT](https://img.shields.io/badge/Code%20%26%20Lean-MIT-blue.svg)](LICENSE)
 [![License: CC BY 4.0](https://img.shields.io/badge/Manuscript%20%26%20Explainer-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
 **Author:** Woojae Myung  
 **Affiliation:** Department of Neuropsychiatry, Seoul National University Bundang Hospital, 82 Gumi-ro, 173beon-gil, Bundang-gu, Seongnam 13620, Republic of Korea  
 **Contact:** `wmyung@snu.ac.kr`  
-**Version:** `v1.0.1` · **Preprint PDF:** [`paper/primes_ap_large_moduli.pdf`](paper/primes_ap_large_moduli.pdf) · **Plain-Language Guide (EN / 한국어):** [`EXPLAINER.md`](EXPLAINER.md)
+**Version:** `v1.0.1` · **Zenodo DOI:** [`10.5281/zenodo.24753125`](https://doi.org/10.5281/zenodo.24753125) ([`v1.0.1`](https://doi.org/10.5281/zenodo.24753126)) · **Preprint PDF:** [`paper/primes_ap_large_moduli.pdf`](paper/primes_ap_large_moduli.pdf) · **Plain-Language Guide (EN / 한국어):** [`EXPLAINER.md`](EXPLAINER.md)
 
 ---
 
@@ -124,6 +125,28 @@ $$\Delta(f; x; q, a) := \sum_{\substack{n \le x \\ n \equiv a \pmod q}} f(n) - \
    pdflatex -interaction=nonstopmode primes_ap_large_moduli.tex
    pdflatex -interaction=nonstopmode primes_ap_large_moduli.tex
    ```
+
+---
+
+## Citation
+
+If you refer to this working preprint, explainer, exact rational certifier, or Lean 4 formalization, please cite the Zenodo archive (see also [`CITATION.cff`](CITATION.cff)):
+
+- **Concept DOI (all versions):** [`10.5281/zenodo.24753125`](https://doi.org/10.5281/zenodo.24753125)
+- **Version `v1.0.1` DOI:** [`10.5281/zenodo.24753126`](https://doi.org/10.5281/zenodo.24753126)
+
+```bibtex
+@misc{myung2026primes_large_moduli,
+  author       = {Myung, Woojae},
+  title        = {Primes in Arithmetic Progressions to Large Moduli Beyond 21/40 (Fixed Residue) and Beyond 1/2 with Uniform Residue Classes},
+  year         = {2026},
+  month        = dec,
+  publisher    = {Zenodo},
+  version      = {1.0.1},
+  doi          = {10.5281/zenodo.24753125},
+  url          = {https://doi.org/10.5281/zenodo.24753125}
+}
+```
 
 ---
 
