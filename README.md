@@ -6,7 +6,7 @@
 **Author:** Woojae Myung  
 **Affiliation:** Department of Neuropsychiatry, Seoul National University Bundang Hospital, 82 Gumi-ro, 173beon-gil, Bundang-gu, Seongnam 13620, Republic of Korea  
 **Contact:** `wmyung@snu.ac.kr`  
-**Version:** `v1.0.0` · **Preprint PDF:** [`paper/primes_ap_large_moduli.pdf`](paper/primes_ap_large_moduli.pdf) · **Plain-Language Guide (EN / 한국어):** [`EXPLAINER.md`](EXPLAINER.md)
+**Version:** `v1.0.1` · **Preprint PDF:** [`paper/primes_ap_large_moduli.pdf`](paper/primes_ap_large_moduli.pdf) · **Plain-Language Guide (EN / 한국어):** [`EXPLAINER.md`](EXPLAINER.md)
 
 ---
 
@@ -45,7 +45,7 @@ For a gentle, non-technical walkthrough (in **English and Korean / 한국어 요
 
 ---
 
-## Summary of Main Theorems (`v1.0.0`)
+## Summary of Main Theorems (`v1.0.1`)
 
 For $f \in \{\mathbf{1}_{\mathbb{P}}, \Lambda\}$, modulus $q \ge 1$, and $(a, q) = 1$, define
 $$\Delta(f; x; q, a) := \sum_{\substack{n \le x \\ n \equiv a \pmod q}} f(n) - \frac{1}{\varphi(q)}\sum_{\substack{n \le x \\ (n, q) = 1}} f(n).$$

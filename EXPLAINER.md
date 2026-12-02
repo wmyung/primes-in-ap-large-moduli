@@ -1,4 +1,4 @@
-# Explainer: Primes in Arithmetic Progressions to Large Moduli (`v1.0.0`)
+# Explainer: Primes in Arithmetic Progressions to Large Moduli (`v1.0.1`)
 
 *A plain-language guided tour for curious readers, non-specialists, and mathematicians scanning the repository. The formal manuscript ([`paper/primes_ap_large_moduli.tex`](paper/primes_ap_large_moduli.tex)) is the authoritative source; if anything in this informal guide seems to disagree with it, the manuscript governs.*
 
