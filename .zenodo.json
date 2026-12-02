@@ -1,0 +1,26 @@
+{
+  "title": "Primes in Arithmetic Progressions to Large Moduli Beyond 21/40 (Fixed Residue) and Beyond 1/2 with Uniform Residue Classes",
+  "version": "1.0.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "Working research preprint (PDF + LaTeX source), bilingual plain-language guide (EXPLAINER.md, English and Korean), Lean 4 (v4.20.0, Mathlib) real-algebraic certificate package (16 exported theorems across 2 modules, zero sorry, standard axioms [propext, Classical.choice, Quot.sound] only), and pure-Fraction exact rational continuum certifier in Python. Prepared by a psychiatry researcher (non-specialist) with interactive AI assistance (Google Gemini / Antigravity, with independent read-only adversarial reviews by OpenAI Codex and Anthropic Claude); not yet peer-reviewed by human analytic number theorists. Dual-licensed: manuscript, explainer, and documentation (paper/, EXPLAINER.md, docs/) under CC BY 4.0; software, Python certifier, and Lean 4 formalization (code/, lean/) under MIT (see LICENSE). Establishes unconditional advances toward the Elliott-Halberstam conjecture for full primes 1_P and the von Mangoldt function Lambda with full absolute values |Delta| and arbitrary polylogarithmic error O_A(x/(log x)^A) on two fronts: (Part I, fixed nonzero residue a; relies on Pascadi arXiv:2505.00653v2 Propositions 3.3 & 3.7 inside Maynard I Section 15) theta = 10/19 - eps on x^{eps/10^5}-smooth moduli and zero-smoothness pin-free 3-factor (81/154 - eps, including >0.60% asymptotic lower density at theta_0 = 0.5255 > 21/40) and 4-factor (571/1085 - eps) families; (Part II, uniform residue classes sup_{(a,q)=1} inside sum_q; relies on published references only) pre-Poisson u_a mod q_a Cauchy-Schwarz lowers the 4-factor uniform-in-a Type II floor to L = 1/4 + 33.5*delta + O(eps), and a Two-Phase Kernel-Vector 2D Weyl-van der Corput engine with exact inclusion-exclusion and uniform shifted 1D Poisson summation proves uniform-in-a EH(1/2 + 10^-3) on x^{6*10^-5}-smooth moduli (via zero-Type-III Heath-Brown K=5 collapse) as well as pin-free zero-smoothness 5-factor families (delta_0 = 5*10^-5 with lower density > 6.28*10^-11, and delta_0 = 2*10^-4 with lower density > 1.02*10^-13, plus pure 5-prime and m=3 balanced tau_4 corollaries). Explicitly documents remaining obstructions for prime moduli q = p and theta -> 1.",
+  "creators": [
+    {
+      "name": "Myung, Woojae",
+      "affiliation": "Department of Neuropsychiatry, Seoul National University Bundang Hospital, 82 Gumi-ro, 173beon-gil, Bundang-gu, Seongnam 13620, Republic of Korea"
+    }
+  ],
+  "keywords": [
+    "primes in arithmetic progressions",
+    "Elliott-Halberstam conjecture",
+    "large moduli",
+    "Kloosterman sums",
+    "spectral large sieve",
+    "Weyl-van der Corput method",
+    "Lean 4",
+    "analytic number theory"
+  ],
+  "license": "cc-by-4.0",
+  "notes": "Per-file dual licensing: manuscript, explainer, and documentation (paper/, EXPLAINER.md, docs/) are licensed under CC BY 4.0 (matching this Zenodo preprint record); software, Python certifier, and Lean 4 formalization (code/, lean/) are licensed separately under the MIT License (see LICENSE in the archive).",
+  "access_right": "open"
+}

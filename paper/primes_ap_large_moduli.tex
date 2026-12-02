@@ -1,0 +1,618 @@
+\pdfoutput=1
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage[expansion=false]{microtype}
+\usepackage[margin=1.0in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+  pdftitle={Primes in Arithmetic Progressions to Large Moduli Beyond 21/40 (Fixed Residue) and Beyond 1/2 with Uniform Residue Classes},
+  pdfauthor={Woojae Myung},
+  pdfkeywords={primes in arithmetic progressions, Elliott-Halberstam conjecture, large moduli, Kloosterman sums, spectral large sieve, van der Corput method, Lean 4}]{hyperref}
+
+\newcommand{\lean}[1]{\texttt{\small\expandafter\nolinkurl\expandafter{#1}}}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\supp}{supp}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\Pset}{\mathbb{P}}
+\newcommand{\notsquare}{\not\!\square}
+
+\title[Primes in Arithmetic Progressions to Large Moduli]{%
+Primes in Arithmetic Progressions to Large Moduli Beyond $21/40$ (Fixed Residue) and Beyond $1/2$ with Uniform Residue Classes}
+
+\author[W. Myung]{Woojae Myung}
+\address{Department of Neuropsychiatry, Seoul National University Bundang Hospital, \newline 82 Gumi-ro, 173beon-gil, Bundang-gu, Seongnam 13620, Republic of Korea}
+\email{wmyung@snu.ac.kr}
+
+\date{December 2, 2026}
+
+\subjclass[2020]{Primary 11N13; Secondary 11L05, 11N36, 11F72}
+\keywords{primes in arithmetic progressions, Elliott--Halberstam conjecture, large moduli, Kloosterman sums, spectral large sieve, Weyl--van der Corput method, Lean 4}
+
+\begin{document}
+
+\begin{abstract}
+For an arithmetic function $f$, modulus $q \ge 1$, and $(a,q)=1$, let $\Delta(f;x;q,a) := \sum_{n \le x,\, n \equiv a \pmod q} f(n) - \varphi(q)^{-1}\sum_{n \le x,\, (n,q)=1} f(n)$. We establish unconditional advances toward the Elliott--Halberstam conjecture for full primes $\1_{\Pset}$ and the von Mangoldt function $\Lambda$ with absolute values $|\Delta|$ and arbitrary polylogarithmic savings $O_A(x/(\log x)^A)$, on two distinct fronts.
+
+In Part~I (fixed nonzero residue class $a \in \Z\setminus\{0\}$), replacing the Deshouillers--Iwaniec spectral large sieve in Maynard's Section~15 dispersion estimate with Pascadi's Kim--Sarnak-upgraded spectral large sieve ($\theta_{\max} \le 7/32$) and aligning the Buchstab cutoff to eliminate the $11/21$ barrier on small Type~II sums, we prove fixed-$a$ equidistribution with $|\Delta|$ up to $\theta = \frac{10}{19} - \varepsilon \approx 0.526315$ for $x^{\varepsilon/10^5}$-smooth moduli (Theorem~\ref{thm:M3-A1}). Removing smoothness completely, we obtain explicit pin-free $3$-factor and $4$-factor zero-smoothness families reaching $\theta_3 = \frac{81}{154} - \varepsilon \approx 0.525974$ and $\theta_4 = \frac{571}{1085} - \varepsilon \approx 0.526267$, including an explicit $3$-factor family at $\theta_0 = 0.5255 > 21/40$ with asymptotic lower density exceeding $0.60\%$ among all integers $\le x^{0.5255}$ (Theorem~\ref{thm:M3-A2}).
+
+In Part~II (full uniform residue classes $\sup_{(a,q)=1}$ inside the modulus sum), we introduce two mechanisms. First, inserting a pre-Poisson $u_a \pmod{q_a}$ Cauchy--Schwarz step with exact single squarefull extraction, pointwise $2 \leftrightarrow 3$ Ramanujan swap, and support-restricted bijective $(m,j_2)$ cancellation lowers the $4$-factor uniform-in-$a$ Type~II floor from Maynard's $3/8$ down to $L = \frac{1}{4} + 33.5\delta + O(\varepsilon)$ (Theorem~\ref{thm:M3-B1}), collapsing Heath--Brown's $K=5$ identity without any Type~III input to only two narrow bands ($\nu \approx 1/2$ and $\nu \approx 1/4$). Second, a two-phase kernel-vector 2D Weyl--van der Corput engine coupled with exact inclusion-exclusion and uniform shifted 1D Poisson summation on surviving coprimality indicators doubles both $A$-bin and $B$-bin capacities across $\nu \in [0.16, 0.51]$ (Proposition~\ref{prop:BR02}). Combining these proves unconditional uniform-in-$a$ equidistribution with $O_A(x/(\log x)^A)$ error at level $\theta = \frac{1}{2} + 10^{-3}$ on $x^{6\times 10^{-5}}$-smooth moduli (Theorem~\ref{thm:M3-B3}), as well as on two pin-free zero-smoothness $5$-factor families (with $\delta_0 = 5\times 10^{-5}$, lower density $> 6.28\times 10^{-11}$, and $\delta_0 = 2\times 10^{-4}$, lower density $> 1.02\times 10^{-13}$, plus pure $5$-prime corollaries and a $3$-factor balanced $\tau_4$ corollary at $\delta_0 = 1.5\times 10^{-3}$; Theorem~\ref{thm:M3-B4}).
+
+All real-algebraic exponent inequalities, $8\mathrm{D}/7\mathrm{D}$ GCD polytope ratios, Heath--Brown classifications, and rational lower density bounds are machine-checked across 16 exported theorems in Lean~4 (Mathlib \texttt{v4.20.0}, zero \texttt{sorry}, standard axioms only), accompanied by an exact pure-\texttt{Fraction} continuum certifier in Python. Neither part resolves prime moduli $q = p$ beyond $\theta = 1/2$ or general $\theta < 1$; the concluding section records the precise remaining obstructions.
+\end{abstract}
+
+\maketitle
+
+\tableofcontents
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Introduction and Main Results}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+For an arithmetic function $f$, modulus $q \ge 1$, and $(a,q)=1$, set
+\begin{equation}\label{eq:Delta_def}
+\Delta(f;x;q,a) := \sum_{\substack{n \le x \\ n \equiv a \pmod q}} f(n) - \frac{1}{\varphi(q)}\sum_{\substack{n \le x \\ (n,q)=1}} f(n).
+\end{equation}
+The classical Bombieri--Vinogradov theorem~\cite{Bombieri1965} proves that for every $A > 0$ there exists $B = B(A) > 0$ such that
+\[
+\sum_{q \le x^{1/2}(\log x)^{-B}} \sup_{(a,q)=1} |\Delta(\Lambda;x;q,a)| \ll_A \frac{x}{(\log x)^A},
+\]
+and the Elliott--Halberstam conjecture asserts that $x^{1/2}(\log x)^{-B}$ may be replaced by $x^\theta$ for every fixed $\theta < 1$.
+
+In two landmark memoirs, Maynard~\cite{MaynardI,MaynardIII} broke the $\theta = 1/2$ barrier in opposite directions. For a \emph{fixed} nonzero residue class $a \in \Z\setminus\{0\}$, Maynard~I~\cite{MaynardI} obtained $\sum_{q \le x^{11/21-\varepsilon},\,(q,a)=1} |\Delta(\1_{\Pset};x;q,a)| \ll_{a,A,\varepsilon} x/(\log x)^A$ over moduli admitting a convenient divisor $q_1 \mid q$, and Stadlmann~\cite{Stadlmann2025} pushed squarefree $x^\delta$-smooth moduli to $\theta = 21/40 - \varepsilon = 0.525 - \varepsilon$ with implied constants uniform in $a$ (outside the $q$-sum). For \emph{uniform} residue classes $\sup_{(a,q)=1}$ \emph{inside} the $q$-sum, Maynard~III~\cite{MaynardIII} established a Type~II estimate down to length $N \ge x^{3/8+O(\delta)}$ and deduced weak $O(\delta \pi(x))$ equidistribution of primes up to $x^{1/2+10^{-3}}$ for well-factorable moduli, without arbitrary polylogarithmic error $O_A(x/(\log x)^A)$.
+
+This paper advances both fronts unconditionally for full primes $\1_{\Pset}$ and $\Lambda$ with full absolute values $|\Delta|$ and arbitrary polylogarithmic error $O_A(x/(\log x)^A)$.
+
+\subsection{Part I Results: Fixed-\texorpdfstring{$a$}{a} Equidistribution Beyond \texorpdfstring{$21/40$}{21/40}}
+
+\begin{theorem}[Fixed-$a$ Smooth-Moduli Exponent $\theta = \frac{10}{19} - \varepsilon$]\label{thm:M3-A1}
+Let $a \in \Z\setminus\{0\}$ be fixed, let $\varepsilon \in (0, 1/50]$, and let $A > 0$. Set $\eta := \varepsilon / 100000$. Then for all $x \ge 2$,
+\[
+\sum_{\substack{q \le x^{10/19 - \varepsilon} \\ P^+(q) \le x^\eta,\; (q,a)=1}} |\Delta(\1_{\Pset};x;q,a)| \ll_{a,A,\varepsilon} \frac{x}{(\log x)^A},
+\qquad
+\sum_{\substack{q \le x^{10/19 - \varepsilon} \\ P^+(q) \le x^\eta,\; (q,a)=1}} |\Delta(\Lambda;x;q,a)| \ll_{a,A,\varepsilon} \frac{x}{(\log x)^A}.
+\]
+\end{theorem}
+
+\begin{theorem}[Zero-Smoothness $k$-Factor Hierarchy and $>0.60\%$ Density $3$-Factor Family Beyond $21/40$]\label{thm:M3-A2}
+For integers $k \ge 2$, set $S_{k-1} := \frac{7^{k-1}-1}{6}$ and $\theta_k := \frac{10 S_{k-1}+1}{19 S_{k-1}+2}$, so
+\[
+\theta_2 = \frac{11}{21} = 0.523809\dots, \quad
+\theta_3 = \frac{81}{154} = 0.525974\dots, \quad
+\theta_4 = \frac{571}{1085} = 0.526267\dots, \quad
+\lim_{k\to\infty}\theta_k = \frac{10}{19} = 0.526315\dots.
+\]
+\begin{enumerate}
+\item \emph{Explicit pin-free zero-smoothness $3$-factor family at $\theta_0 = 0.5255 > 21/40$:} Set $I_1 := [0.0062, 0.0078]$, $I_2 := [0.0450, 0.0470]$, and define
+\begin{align*}
+\mathcal{Q}_3^{\mathrm{fix}}(x) := \Bigl\{ q = p_1 p_2 q_0 \le x^{0.5255} :\;& p_1,p_2 \text{ prime},\; \log_x p_j \in I_j, \\
+& q_0 \ge 1,\; \forall p \mid q_0,\; \log_x p \notin I_1 \cup I_2 \Bigr\}.
+\end{align*}
+(No smoothness restriction is placed on $q_0$: for upper-scale moduli $q \asymp x^{0.5255}$, the cofactor spans $x^{0.4707} \ll q_0 \ll x^{0.4743}$, and no linear log-sum pins are imposed.) For every fixed $a \in \Z\setminus\{0\}$ and every $A > 0$,
+\[
+\sum_{\substack{q \in \mathcal{Q}_3^{\mathrm{fix}}(x) \\ (q,a)=1}} |\Delta(\1_{\Pset};x;q,a)| \ll_{a,A} \frac{x}{(\log x)^A},
+\qquad
+\sum_{\substack{q \in \mathcal{Q}_3^{\mathrm{fix}}(x) \\ (q,a)=1}} |\Delta(\Lambda;x;q,a)| \ll_{a,A} \frac{x}{(\log x)^A},
+\]
+and $\mathcal{Q}_3^{\mathrm{fix}}(x)$ has strictly positive asymptotic lower density exceeding $0.60\%$:
+\[
+\liminf_{x\to\infty}\frac{|\mathcal{Q}_3^{\mathrm{fix}}(x)|}{x^{0.5255}}
+= \liminf_{x\to\infty}\frac{|\mathcal{Q}_3^{\mathrm{fix}}(x) \cap (x^{1/2}, x^{0.5255}]|}{x^{0.5255}}
+> 6.0\times 10^{-3} = 0.60\%.
+\]
+\item \emph{Positive-width achievability for $k=3,4$ and model-level upper bound:} For every $\varepsilon \in (0, 5\times 10^{-5}]$ ($k=3$) and $\varepsilon \in (0, 5\times 10^{-6}]$ ($k=4$), pairwise-disjoint prime intervals $I_j$ of width $w = \varepsilon/2000$ near $7^{j-1}(10 - 19(\theta_k-\varepsilon))$ ($1 \le j \le k-1$) and arbitrary cofactors $q_0$ avoiding $\bigcup_{j=1}^{k-1} I_j$ yield explicit pin-free zero-smoothness families $\mathcal{Q}_k^{\mathrm{fix}}(x;\varepsilon)$ of strictly positive lower density satisfying fixed-$a$ equidistribution with $|\Delta|$ and $O_{a,A,\varepsilon}(x/(\log x)^A)$ error at level $\theta_k - \varepsilon$ ($\frac{81}{154}-\varepsilon$ for $k=3$, $\frac{571}{1085}-\varepsilon$ for $k=4$). Conversely, within the upgraded Maynard~I ladder (\texttt{Prop 8.2} + \texttt{Prop 12.2} + Proposition~\ref{prop:pascadi121}), any modulus $q = p_1\cdots p_{k-1} q_0 \sim x^\theta$ ($\theta \ge 1/2$) satisfying $P^-(q_0) > x^{(4-7\theta)/5}$ (automatic for ordered $k$-prime products with $k \le 4$) necessarily satisfies $\theta \le \theta_k$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Scope comparison with Stadlmann~\cite{Stadlmann2025}]\label{rem:stadlmann_scope}
+Unlike Stadlmann's Theorem~1~\cite{Stadlmann2025} (whose implied constant $\ll_{A,\varepsilon}$ is uniform in $a$ via pure Deligne/$q$-van der Corput estimates), Theorems~\ref{thm:M3-A1} and~\ref{thm:M3-A2} inherit fixed-$a$ implied constants $\ll_{a,A,\varepsilon}$ from the Kuznetsov/spectral large sieve in Maynard~I \S\S15 and~18, and therefore do not directly improve bounded gaps between primes $H_m$ (which require CRT-varying $a \pmod q$). They strictly improve the fixed-$a$ full-prime $|\Delta|$ exponent on smooth moduli beyond $11/21$ and $21/40$ to $10/19 - \varepsilon$, and remove smoothness completely on $3$-factor and $4$-factor moduli.
+\end{remark}
+
+\subsection{Part II Results: Uniform-in-\texorpdfstring{$a$}{a} Equidistribution Beyond \texorpdfstring{$1/2$}{1/2}}
+
+\begin{theorem}[$4$-Factor Uniform-in-$a$ Type~II Down to Floor $L = \frac{1}{4} + 33.5\delta + O(\varepsilon)$]\label{thm:M3-B1}
+Let $A > 0$, $\varepsilon > 0$. Let $\alpha_n, \beta_m$ be complex sequences with $|\alpha_n| \le \tau(n)^A$, $|\beta_m| \le \tau(m)^A$ such that $\alpha_n$ satisfies the Siegel--Walfisz condition~\cite[eq.~(4.1)]{MaynardIII}. Let $Q_a, Q_b, R, S, N, M \ge 1$ satisfy $Q_a Q_b R S = x^{1/2+\delta}$ with $\delta \ge -\varepsilon/100$, $R > 1$, and $NM \asymp x$. Writing $Q := Q_a Q_b$, $q_a := \log_x Q_a$, $q_b := \log_x Q_b$, $r := \log_x R$, $s := \log_x S$, $n := \log_x N$, assume
+\begin{equation}\label{eq:BR03_hyp}
+\begin{aligned}
+Q x^{2\delta + 5\varepsilon} \le N &\le \frac{x^{1/2 - 3\delta - 5\varepsilon}}{R}, \\
+q_a + \frac{3}{4} q_b &\ge \frac{1}{4} + \frac{5}{2} s + \frac{1}{2}\delta + 12\varepsilon, \\
+q_b &\ge 12 s - 8\delta + 12\varepsilon.
+\end{aligned}
+\end{equation}
+Then for any $1$-bounded complex weights $\gamma_{q_a,q_b,r,s}$,
+\begin{equation}\label{eq:BR03_conc}
+\begin{split}
+&\sum_{q_a \sim Q_a}\sum_{q_b \sim Q_b}\sum_{r \sim R}\sum_{s \sim S} |\gamma_{q_a,q_b,r,s}| \sup_{(a,q_a q_b r s)=1}
+\Biggl|\sum_{n \sim N}\alpha_n \sum_{m \sim M}\beta_m \Bigl(\1_{nm \equiv a \pmod{q_a q_b r s}} - \frac{\1_{(nm, q_a q_b r s)=1}}{\varphi(q_a q_b r s)}\Bigr)\Biggr| \\
+&\qquad \ll_{A,\varepsilon} \frac{x}{(\log x)^A}.
+\end{split}
+\end{equation}
+\end{theorem}
+
+Choosing $s = 6\delta + 10\varepsilon + \eta$ ($\eta > 0$), $q_b = 64\delta + 132\varepsilon + 12\eta$, and $q_a = \frac{1}{4} - 32.5\delta - 62\varepsilon - \frac{13}{2}\eta$ gives $q = q_a + q_b = \frac{1}{4} + 31.5\delta + 70\varepsilon + \frac{11}{2}\eta$ and a positive-width interval $n \in [\frac{1}{4} + 33.5\delta + 75\varepsilon + \frac{11}{2}\eta,\; \frac{1}{4} + 33.5\delta + 75\varepsilon + \frac{13}{2}\eta]$, strictly lowering both Maynard~III's $3/8$ floor and the $1/3$ Cauchy--Weil barrier. As a self-contained companion used in Theorem~\ref{thm:M3-B4}, we also prove:
+
+\begin{corollary}[Self-Contained $3$-Factor \texttt{SecondProp+} at Floor $L = \frac{1}{3} + 12\delta + O(\varepsilon)$]\label{cor:SecondPropPlus}
+Under the same hypotheses on $\alpha_n, \beta_m, \delta \ge -\varepsilon/100$ with $Q_1 Q_2 Q_3 = x^{1/2+\delta}$ and $NM \asymp x$, if
+\begin{equation}\label{eq:SecondPropPlus_hyp}
+Q_2^{3/2} Q_3^{5/2} \le x^{1/4 - 15\delta/2 - 12\varepsilon},
+\qquad
+Q_1 x^{2\delta + 5\varepsilon} \le N \le \frac{x^{1/2 - 3\delta - 5\varepsilon}}{Q_2},
+\end{equation}
+then for any $1$-bounded complex weights $\gamma_{q_1,q_2,q_3}$ ($|\gamma_{q_1,q_2,q_3}| \le 1$),
+$\sum_{q_1 \sim Q_1}\sum_{q_2 \sim Q_2}\sum_{q_3 \sim Q_3} |\gamma_{q_1,q_2,q_3}| \sup_{(a,q_1 q_2 q_3)=1} |\Delta_{\alpha*\beta}(a; q_1 q_2 q_3)| \ll_{A,\varepsilon} x/(\log x)^A$.
+\end{corollary}
+
+Combining Theorem~\ref{thm:M3-B1} with our two-phase kernel-vector 2D engine (Proposition~\ref{prop:BR02} below) yields:
+
+\begin{theorem}[Smooth-Moduli Uniform-in-$a$ $\mathrm{EH}(\frac{1}{2} + 10^{-3})$ for Full $\Lambda$ and $\1_{\Pset}$]\label{thm:M3-B3}
+Set $\delta_0 := 1.0\times 10^{-3}$ ($\theta = 0.501$) and $\eta_0 := 6.0\times 10^{-5}$. For every $A > 0$ and all $x \ge 2$,
+\[
+\sum_{\substack{q \le x^{1/2 + 10^{-3}} \\ P^+(q) \le x^{6\times 10^{-5}}}} \sup_{(a,q)=1} |\Delta(\Lambda;x;q,a)| \ll_A \frac{x}{(\log x)^A},
+\qquad
+\sum_{\substack{q \le x^{1/2 + 10^{-3}} \\ P^+(q) \le x^{6\times 10^{-5}}}} \sup_{(a,q)=1} |\Delta(\1_{\Pset};x;q,a)| \ll_A \frac{x}{(\log x)^A}.
+\]
+\end{theorem}
+
+\begin{theorem}[Pin-Free Zero-Smoothness $5$-Factor Uniform-in-$a$ $\mathrm{EH}$ and Balanced $m=3$ $\tau_4$ Corollary]\label{thm:M3-B4}
+Define two explicit pin-free $5$-factor families $\mathcal{Q}_5^{(A)}(x) \subset [1, x^{1/2 + 5\times 10^{-5}}]$ and $\mathcal{Q}_5^{(B)}(x) \subset [1, x^{1/2 + 2\times 10^{-4}}]$ of integers $q = p_1 p_2 p_3 p_4 q_0$ with primes $\log_x p_i \in I_i$ and $\forall p \mid q_0,\; \log_x p \notin \bigcup_{i=1}^4 I_i$ (zero smoothness restriction on $q_0 \approx x^{0.166}$):
+\begin{itemize}
+\item \emph{Family A ($\delta_0 = 5.0\times 10^{-5}$):} $I_1 = [0.0234, 0.0236]$, $I_2 = [0.0819, 0.0821]$, $I_3 = [0.1029, 0.1031]$, $I_4 = [0.1253, 0.1255]$;
+\item \emph{Family B ($\delta_0 = 2.0\times 10^{-4}$):} $I_1 = [0.02348, 0.02352]$, $I_2 = [0.08248, 0.08252]$, $I_3 = [0.10298, 0.10302]$, $I_4 = [0.12488, 0.12492]$.
+\end{itemize}
+Then for every $A > 0$ and both $f \in \{\Lambda, \1_{\Pset}\}$:
+\begin{enumerate}
+\item $\sum_{q \in \mathcal{Q}_5^{(A)}(x)} \sup_{(a,q)=1} |\Delta(f;x;q,a)| \ll_A x/(\log x)^A$ and $\sum_{q \in \mathcal{Q}_5^{(B)}(x)} \sup_{(a,q)=1} |\Delta(f;x;q,a)| \ll_A x/(\log x)^A$;
+\item $\liminf_{x\to\infty} |\mathcal{Q}_5^{(A)}(x)|/x^{1/2+5\times 10^{-5}} > 6.28\times 10^{-11}$ and $\liminf_{x\to\infty} |\mathcal{Q}_5^{(B)}(x)|/x^{1/2+2\times 10^{-4}} > 1.02\times 10^{-13}$;
+\item Restricting $q_0 = p_5$ to primes yields pure $5$-prime zero-smoothness moduli ($p_5 \approx x^{0.166}$) with at least $1.89\times 10^{-10} x^{1/2+5\times 10^{-5}}/\log x$ (Family~A) and $3.04\times 10^{-13} x^{1/2+2\times 10^{-4}}/\log x$ (Family~B) moduli in $(x^{1/2}, x^{1/2+\delta_0}]$;
+\item For any smooth balanced $4$-fold convolution $n = n_1 n_2 n_3 n_4$ with $n_1 \in [x^{0.2499}, x^{0.2505}]$, the pin-free $3$-factor family $q = p_1 p_2 q_0 \le x^{1/2 + 1.5\times 10^{-3}}$ ($\log_x p_1 \in [0.1240, 0.1245]$, $\log_x p_2 \in [0.1280, 0.1285]$, arbitrary $q_0 \approx x^{0.249}$ avoiding $I_1 \cup I_2$, lower density $> 1.55\times 10^{-5}$) satisfies uniform-in-$a$ equidistribution with $O_A(x/(\log x)^A)$ error.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Provenance, External Dependencies, and Verification Boundary}
+\begin{remark}[Transparency, Dependencies, and Formalization Scope]\label{rem:provenance}
+The author is a psychiatry researcher working outside analytic number theory. This working research preprint, its companion Python exact-rational certifier, and its Lean~4 formalization were developed interactively with generative AI systems (orchestrated with Google Gemini / Antigravity, with independent read-only adversarial reviews by OpenAI Codex and Anthropic Claude models). The author takes sole responsibility for every mathematical statement, citation, and line of code. This manuscript has \emph{not} yet undergone formal peer review by human analytic number theorists.
+
+Regarding external dependencies: \textbf{Part~II} (Theorems~\ref{thm:M3-B1}, \ref{thm:M3-B3}, \ref{thm:M3-B4}, Corollary~\ref{cor:SecondPropPlus}, and Proposition~\ref{prop:BR02}) relies exclusively on published references (\cite{Bombieri1965,Bombieri1966,HeathBrown1982,MaynardIII,Shiu1980}). \textbf{Part~I} (Theorems~\ref{thm:M3-A1}--\ref{thm:M3-A2} and Proposition~\ref{prop:pascadi121}) relies on one unrefereed arXiv preprint, A.~Pascadi~\cite[Propositions~3.3 and~3.7]{Pascadi2025} (Kim--Sarnak exponent $\theta_{\max} \le 7/32$), substituted into Maynard~I~\cite[Section~15]{MaynardI}.
+
+The companion Lean~4 package (\texttt{lean/PrimesLargeModuli/}, 16 exported theorems, Mathlib \texttt{v4.20.0}, zero \texttt{sorry}, standard axioms \texttt{[propext, Classical.choice, Quot.sound]} only) machine-checks \emph{exclusively} the real-algebraic and rational exponent inequalities, $8\mathrm{D}/7\mathrm{D}$ GCD polytope ratios, universal divisor-splitting ladders, Heath--Brown classifications, Two-Phase 2D continuum bounds, $\Sigma_2$ Weil saving bounds, and the rational inequalities underlying the asymptotic lower density and PNT coefficient bounds (not the analytic Mertens or Prime Number Theorems themselves). The companion Python script (\texttt{code/verify\_m3\_exact\_rational.py}) uses pure \texttt{fractions.Fraction} and \texttt{collections.Counter} multiset conservation (zero floating-point arithmetic in any bound or packing) to certify continuum-wide pullout and cofactor intervals for Theorem~\ref{thm:M3-B4}. The new analytic reductions (the \texttt{BR03} $q_a$-split dispersion reduction, two-phase 2D kernel-vector $A^{s_1}B$ engine with inclusion-exclusion and uniform shifted 1D Poisson summation, \texttt{SecondProp+}, and Heath--Brown combinatorial reductions) are proved in the prose below, invoking the published and preprint inputs cited in the preceding paragraph (in particular Maynard~I/III, Bombieri--Weil, Shiu, Heath--Brown, and---in Part~I only---Pascadi's Kuznetsov/spectral large sieve bounds); none of these analytic steps are formalized in Lean.
+\end{remark}
+
+\begin{table}[ht]
+\centering
+\caption{Comparison of unconditional full-prime $|\Delta|$ equidistribution results.}
+\label{tab:comparison}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Result & Residue $a$ & Error for $\Lambda/\1_{\Pset}$ & Modulus class & Exponent $\theta$ & Lower density \\
+\midrule
+Bombieri--Vinogradov~\cite{Bombieri1965} & Uniform $\sup_a$ & $O_A(x/(\log x)^A)$ & All $q$ (incl.\ primes) & $1/2$ & $1$ \\
+Maynard~I~\cite{MaynardI} & Fixed $a \neq 0$ & $O_{a,A,\varepsilon}(x/(\log x)^A)$ & $2$-factor convenient & $11/21 = 0.52381$ & — \\
+Stadlmann~\cite{Stadlmann2025} & Fixed $a$ (unif.\ const.) & $O_{A,\varepsilon}(x/(\log x)^A)$ & Sqf.\ $x^\delta$-smooth & $21/40 = 0.52500$ & — \\
+Maynard~III~\cite{MaynardIII} & Uniform $\sup_a$ & Weak $O(\delta\pi(x))$ & Well-factorable & $1/2 + 10^{-3}$ (weak) & — \\
+\midrule
+\textbf{Theorem~\ref{thm:M3-A2} ($k=3$)} & Fixed $a \neq 0$ & $O_{a,A,\varepsilon}(x/(\log x)^A)$ & Zero-smooth $3$-factor & $81/154 - \varepsilon$ ($0.52597^-$) & $> 0.60\%$ (at $0.5255$) \\
+\textbf{Theorem~\ref{thm:M3-A2} ($k=4$)} & Fixed $a \neq 0$ & $O_{a,A,\varepsilon}(x/(\log x)^A)$ & Zero-smooth $4$-factor & $571/1085 - \varepsilon$ ($0.52627^-$) & $> 0$ \\
+\textbf{Theorem~\ref{thm:M3-A1}} & Fixed $a \neq 0$ & $O_{a,A,\varepsilon}(x/(\log x)^A)$ & $x^{\varepsilon/10^5}$-smooth & $10/19 - \varepsilon$ ($0.52632^-$) & — \\
+\textbf{Theorem~\ref{thm:M3-B3}} & \textbf{Uniform $\sup_a$} & $O_A(x/(\log x)^A)$ & $x^{6\times 10^{-5}}$-smooth & $1/2 + 10^{-3} = 0.501$ & — \\
+\textbf{Theorem~\ref{thm:M3-B4} (Fam.\ A)} & \textbf{Uniform $\sup_a$} & $O_A(x/(\log x)^A)$ & Pin-free $5$-factor & $1/2 + 5\times 10^{-5}$ & $> 6.28\times 10^{-11}$ \\
+\textbf{Theorem~\ref{thm:M3-B4} (Fam.\ B)} & \textbf{Uniform $\sup_a$} & $O_A(x/(\log x)^A)$ & Pin-free $5$-factor & $1/2 + 2\times 10^{-4}$ & $> 1.02\times 10^{-13}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\part{Fixed-\texorpdfstring{$a$}{a} Equidistribution Beyond \texorpdfstring{$21/40$}{21/40}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Upgraded Dispersion Estimate via Pascadi's Spectral Large Sieve}
+
+\begin{proposition}[Upgraded Maynard~I Proposition~12.1]\label{prop:pascadi121}
+Let $a \in \Z\setminus\{0\}$, $A > 0$, $\varepsilon_1 > 0$. Let $MN \asymp x$, $Q_1, Q_2 \ge 1$, and let $\alpha_n, \beta_m$ satisfy $|\alpha_n| \le \tau(n)^{B_0}$, $|\beta_m| \le \tau(m)^{B_0}$ with $\alpha_n$ supported on $P^-(n) > z_0 := x^{1/(\log\log x)^3}$ and satisfying Maynard~I's Siegel--Walfisz condition~\cite[eq.~(7.1)]{MaynardI}. Suppose
+\begin{equation}\label{eq:p121_aux}
+\begin{aligned}
+Q_1 Q_2 &< x^{1/2 - 4\varepsilon_1} N^{1/2}, & Q_1 &< N x^{-\varepsilon_1}, & N Q_1 Q_2 &< x^{1-\varepsilon_1}, \\
+Q_1 Q_2 &< x^{2/3 - \varepsilon_1}, & Q_1 Q_2^2 N &< x^{2 - 2\varepsilon_1}, & &
+\end{aligned}
+\end{equation}
+and the four Kim--Sarnak upgraded spectral bounds hold:
+\begin{align}
+N^6 Q_1^3 Q_2^2 &< x^{2 - 15\varepsilon_1}, \tag{P1}\label{eq:P1} \\
+N^6 Q_1^3 Q_2^4 &< x^{3 - 15\varepsilon_1}, \tag{P2}\label{eq:P2} \\
+N^{75} Q_1^{48} Q_2^{39} &< x^{32 - 480\varepsilon_1}, \tag{P3}\label{eq:P3} \\
+N^{75} Q_1^{48} Q_2^{71} &< x^{48 - 480\varepsilon_1}. \tag{P4}\label{eq:P4}
+\end{align}
+Then
+\[
+\sum_{q_1 \sim Q_1}\sum_{\substack{q_2 \sim Q_2 \\ (q_1 q_2, a)=1}}
+\Biggl|\sum_{n \sim N}\alpha_n \sum_{m \sim M}\beta_m \Bigl(\1_{mn \equiv a \pmod{q_1 q_2}} - \frac{\1_{(mn,q_1 q_2)=1}}{\varphi(q_1 q_2)}\Bigr)\Biggr|
+\ll_{a,A,B_0,\varepsilon_1} \frac{x}{(\log x)^A}.
+\]
+\end{proposition}
+
+\begin{proof}
+Follow~\cite[Section~15, Proof of Proposition~12.1 and Lemma~15.4]{MaynardI} verbatim, writing $Q := Q_1 D = Q_1 x^{o(1)}$ and $R := Q_2/D = Q_2 x^{-o(1)}$ with $D \le x^{1/\log\log x} = x^{o(1)}$. The five conditions~\eqref{eq:p121_aux} discharge dispersion ($Q_1 < N x^{-\varepsilon_1}$ using $P^-(n) > z_0$), $\mathscr{E}_1 = 0$ ($N Q_1 Q_2 < x^{1-\varepsilon_1}$), simplification ($Q_1 Q_2 < x^{2/3-\varepsilon_1}$, $Q_1 Q_2^2 N < x^{2-2\varepsilon_1}$), and the diagonal $\mathscr{F}_{\ell = 0}$ ($Q_1 Q_2 < x^{1/2-4\varepsilon_1} N^{1/2}$).
+
+On the off-diagonal sum $\mathscr{F}_{\ell \neq 0}$, split $\ell \in \Z\setminus\{0\}$ by sign and into $O(\log x)$ dyadic ranges $|\ell| \sim L$ ($1/2 \le L \ll_a R^2 N^4 (\log x)^2 / x$), inserting a smooth bump $\psi_0(|\ell|/L) \equiv 1$ on $[L, 2L]$ supported on $[L/2, 5L/2]$ into $G(r_1, r_2, \ell) := \psi_0(r_1/R)\psi_0(r_2/R)\psi_0(\ell/L)$:
+\[
+\mathscr{F}_{\ell \neq 0}^{\pm}(L) := \sum_{\substack{s \sim S,\, t \sim T \\ (s,t)=1}} \sum_{\ell \sim L} b_{\pm \ell, s, t} \sum_{\substack{r_1, r_2 \\ (s r_1, r_2 t)=1}} G(r_1, r_2, \ell) e\!\left(\pm \ell \frac{\overline{s r_1}}{r_2 t}\right),
+\]
+where $S, T \asymp N^2$ and $\|b\|_2^2 \ll x^{\varepsilon_1} Q R^4 N^6 / x^2$. As in~\cite[Section~15]{MaynardI}, it suffices to prove
+\begin{equation}\label{eq:p121_target}
+\frac{|\mathscr{F}_{\ell \neq 0}^{\pm}(L)|^2}{\|b\|_2^2} \ll x^{-14\varepsilon_1}\frac{x^2 N^2}{Q^3}.
+\end{equation}
+Replace Deshouillers--Iwaniec~\cite[Theorem~12]{DI1982} (which uses $\theta_{\max} = 1/2$ and forces $N^3 Q^3 R^3 < x^{2-14\varepsilon_1}$) with Pascadi~\cite[Propositions~3.3 and~3.7]{Pascadi2025} using the Kim--Sarnak bound $\theta_{\max} \le 7/32$~\cite{KimSarnak2003}:
+\begin{itemize}
+\item Parameter dictionary: $(r, s, n, d, c)_{\mathrm{Pascadi}} = (s, t, |\ell|, r_1, r_2)_{\mathrm{Maynard}}$, with scales $R_p = S \asymp N^2 \ge 1/2$, $S_p = T \asymp N^2 \ge 1/2$, $N_p = L \ge 1/2$, $C_p = D_p = R \gg 1$, and $w_{r,s} \equiv 1$.
+\item Smoothness and coprimality: $G$ is independent of $(s,t)$ with $\|G^{(i,j,k)}\|_\infty \ll_{i,j,k} R^{-i-j} L^{-k}$ ($Z=1$); $(s,t)=1$ and $(s r_1, r_2 t) = 1 \iff (r d, s c) = 1$.
+\item General coefficients:~\cite[Proposition~3.3]{Pascadi2025} applies to arbitrary $a_{n,r,s} = b_{\pm \ell, s, t}$ with $Y=1$ and $\|w_{r,s} A_{r,s}\|_2 = \|b\|_2$.
+\end{itemize}
+Substituting into~\cite[Proposition~3.7]{Pascadi2025} yields
+\begin{align*}
+\frac{|\mathscr{F}_{\ell \neq 0}^{\pm}(L)|^2}{\|b\|_2^2}
+&\ll x^{o(1)}\left[D_p^2 N_p R_p + \left(1 + \frac{C_p^2}{R_p^2 S_p}\right)^{7/32} C_p S_p (C_p + D_p R_p)(R_p S_p + N_p)\right] \\
+&\ll_a x^{o(1)}\left[\frac{R^4 N^6}{x} + \left(1 + \frac{R^2}{N^6}\right)^{7/32}\left(R^2 N^8 + \frac{R^4 N^8}{x}\right)\right].
+\end{align*}
+Since $R^4 N^6 / x \le R^4 N^8 / x$, comparing each of the four remaining terms against $x^{2 - 15\varepsilon_1} N^2 / Q^3$ (stronger than~\eqref{eq:p121_target}, absorbing $D = x^{o(1)}$ and $x^{o(1)}$) gives~\eqref{eq:P1}--\eqref{eq:P4} (\lean{M3FixedCert.m3_pascadi_prop12_1_algebra}).
+\end{proof}
+
+\section{Analytic Bridges and Proofs of Theorems~\ref{thm:M3-A1} and~\ref{thm:M3-A2}}
+
+We explicitly establish the three analytic bridges extending Maynard~I's sieve assembly past $\theta = 11/21$.
+
+\begin{lemma}[Siegel--Walfisz on Every Separated \texttt{VBounds} Subproduct]\label{lem:vbounds_sw}
+In Maynard~I's proof of \texttt{prpstn:VBounds}~\cite[Section~13]{MaynardI}, after dyadic dissection $d \sim D$, $e \sim E$, $p \sim P$ ($D, E, P \le z_1 := x^{1/7 + 10\varepsilon_1}$), separation via \texttt{lmm:Separation}, subdividing $\mathcal{I}_3 \subseteq [P, 2P]$ into $O((\log x)^C)$ subintervals, and replacing $P^-(d), P^-(n) \ge p$ by $\ge P'$ via \texttt{lmm:SmallSets}, suppose we are in any of the four Buchstab invocations where $d e \le y_1^{\mathrm{Buch}} < d e p$ and $P^-(d), P^-(e), P^-(p) \ge z_0 := x^{1/(\log\log x)^3}$ (with $y_1^{\mathrm{Buch}} = 8 y_1 = 8 x^{1 - \frac{15}{8}\theta - 20\varepsilon_1} \ll x^{0.07}$). Then:
+\begin{enumerate}
+\item There exists a nonempty subproduct $S \subseteq \{d,e,p\}$ containing $p$ with scale $N_S := \prod_{v \in S} V \in (y_1, z_1]$;
+\item The induced sequence $\alpha_S(n_S)$ on $n_S \sim N_S$ (supported on $P^-(n_S) \ge z_0$) satisfies Maynard~I's Siegel--Walfisz condition.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Since $DE < de \le 8 y_1$ and $8 DEP \ge dep > 8 y_1$, we have $DEP > y_1$. Also $64 y_1^2 < x^{0.14} < z_1$. Consider four exhaustive cases: if $P > y_1$, take $S=\{p\}$; else if $DP > y_1$, take $S=\{d,p\}$ (then $DP \le 8 y_1^2 < z_1$); else if $EP > y_1$, take $S=\{e,p\}$; else take $S=\{d,e,p\}$ (then $DEP \in (y_1, 8 y_1^2] \subset (y_1, z_1]$). In every case $p \in S$, $N_S \in (y_1, z_1]$, and $p \in \mathcal{I}_3$ is decoupled from $S\setminus\{p\}$.
+
+(2) Write $n_S = r \cdot p$ ($r \sim N_S/P$). Because $|\alpha_d|, |\beta_e| \le 1$ and $P^-(n_S) \ge z_0 = x^{1/(\log\log x)^3}$, every $n_S$ has $\Omega(n_S) \le (\log\log x)^3$, giving $|\alpha_S(n_S)| \le 3^{(\log\log x)^3} \ll N_S^{1/4}$ alongside $|\alpha_S(n_S)| \le \tau_3(n_S)$. Fix $d_{\mathrm{SW}}, q_{\mathrm{SW}} \ge 1$, $(b,q_{\mathrm{SW}})=1$, and $A > 1$.
+\begin{itemize}
+\item If $(\log x)^{3A+C+16} < q_{\mathrm{SW}} \le N_S^{1/2}$: Shiu's Brun--Titchmarsh theorem~\cite{Shiu1980} gives $\ll N_S (\log x)^3 / q_{\mathrm{SW}} \ll_A N_S (\log N_S)^{-A}$.
+\item If $q_{\mathrm{SW}} > N_S^{1/2}$: the pointwise bound $|\alpha_S(n_S)| \ll N_S^{1/4}$ gives $\ll (N_S/q_{\mathrm{SW}} + 1) N_S^{1/4} \ll N_S^{3/4} \ll_A N_S (\log N_S)^{-A}$.
+\item If $q_{\mathrm{SW}} \le (\log x)^{3A+C+16}$: for each fixed $r \sim N_S/P$ with $(r, d_{\mathrm{SW}} q_{\mathrm{SW}}) = 1$, $(rp, d_{\mathrm{SW}})=1$ excludes at most $\omega(d_{\mathrm{SW}}) \le \tau(d_{\mathrm{SW}})$ primes $p \in \mathcal{I}_3$. Since $\log P \ge \log z_0 = \log x / (\log\log x)^3$, we have $q_{\mathrm{SW}} \le (\log P)^{4A+2C+20}$, so classical Siegel--Walfisz on $\mathcal{I}_3$ gives error $\ll_B P \exp(-c_B\sqrt{\log P}) \ll_{B'} P (\log x)^{-B'}$. Summing over $r$ (taking $B' = A + C + 20$) yields $\ll_A N_S \tau(d_{\mathrm{SW}}) (\log N_S)^{-A}$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{lemma}[Upgraded \texttt{VBounds} Without $11/21$ Cap]\label{lem:vbounds_upgrade}
+With Buchstab cutoff $y_1^{\mathrm{Buch}} := 8 y_1 = 8 X^{1-\frac{15}{8}\theta - 20\varepsilon_1}$, let $\mathcal{Q} \subseteq \{q \sim X^\theta : (q,a)=1\}$ ($\theta \in [\frac{1}{2}-\varepsilon_1, \frac{10}{19}-\varepsilon]$) be such that for every $N \in [y_1, z_1]$: if $N \ge \max(y_1, X^{2\theta-1+9\varepsilon_1})$, every $q \in \mathcal{Q}$ admits $q = q_1 q_2$ satisfying~\eqref{eq:p121_aux}--\eqref{eq:P4}; if $y_1 \le N \le X^{2\theta-1+9\varepsilon_1}$, every $q \in \mathcal{Q}$ admits $q = q_1 q_2$ satisfying Maynard~I's \texttt{Prop~12.2}~\cite[Section~16]{MaynardI} ($Q_1 \leftrightarrow Q_2$ swapped, plus $N Q_1 Q_2 < X^{1-\varepsilon_1}$ and simplification). Then Maynard~I's \texttt{prpstn:VBounds} holds summed over $q \in \mathcal{Q}$ without any $Q < X^{11/21}$ hypothesis.
+\end{lemma}
+
+\begin{proof}
+Performing the separation and interval subdivision of~\cite[Section~13]{MaynardI} (none of which uses $Q < X^{11/21}$) reduces \texttt{prpstn:VBounds} to $O((\log X)^{O(1)})$ bilinear sums over $q \in \mathcal{Q}$ with short variable $n_S \sim N_S \in (y_1, z_1]$ supported on $P^-(n_S) \ge z_0$ and satisfying Siegel--Walfisz by Lemma~\ref{lem:vbounds_sw}. Dissecting $(q_1, q_2)$ into $O((\log X)^2)$ dyadic ranges and bounding the non-negative sum over $q \in \mathcal{Q}$ by the full dyadic sum directly invokes Proposition~\ref{prop:pascadi121} or~\cite[Proposition~12.2]{MaynardI}.
+\end{proof}
+
+\begin{lemma}[Extension of Maynard~I \texttt{lmm:KRough} and \texttt{Prop~11.1} to $1 \le M < y_1$]\label{lem:krough_smallM}
+In~\cite[Proposition~11.1 and Section~20]{MaynardI}, the hypotheses $M \ge x^\epsilon$ and $QR < x^{11/21}$ are unused: both results hold verbatim for all $1 \le M < y_1 = x^{1-20\varepsilon_1}/(QR)^{15/8}$ whenever $x^{2\varepsilon_1} \le N_1 \le N_2 \le N_3 \le x^{3/7+\varepsilon_1}$, $M N_1 N_2 N_3 \asymp x$, and $(Q,R)$ satisfy the two windows of~\cite[Section~20]{MaynardI}.
+\end{lemma}
+
+\begin{proof}
+Inspecting the proof chain in~\cite[Section~20]{MaynardI}: \texttt{lmm:SmoothReduction} assumes only $N_j \ge x^\epsilon$ (using $M \le y_1 \ll x^{0.1}$); \texttt{lmm:K1} assumes only $x^{2\epsilon} \le N_1 \le N_2 \le N_3$ and $Q \ge x^{2\epsilon}$; \texttt{lmm:K2} and \texttt{lmm:K3} require only $M \ge 1$ together with the $(N_3, M)$ constraints; and the final combination of $(QR, 1)$ and $(Q, R)$ uses only $1 \le M < y_1$ and the window inequalities.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:M3-A1}]
+Fix $a \in \Z\setminus\{0\}$, $\varepsilon \in (0,1/50]$, and $A > 0$. Set $\eta := \varepsilon/100000$, $\varepsilon' := \varepsilon/2$, $\varepsilon_1 := \varepsilon/2000$, $\eta_{\mathrm{int}} := \eta$. Terms $q \le x^{1/2}(\log x)^{-B_0(A)}$ follow from Bombieri--Vinogradov, and $n \le x(\log x)^{-A-2}$ from Brun--Titchmarsh. On each of the $O(\log\log x)$ dyadic scales $X = y \in (x(\log x)^{-A-2}, x]$ and $q \sim X^\theta$, for large $x$ we have $\theta \in [\frac{1}{2}-\varepsilon_1, \frac{10}{19}-\varepsilon']$ and $P^+(q) \le x^\eta \le X^{1.01\eta} < X^{2\eta_{\mathrm{int}}}$.
+
+Applying Maynard~I's Section~7 sieve decomposition with Buchstab cutoff $y_1^{\mathrm{Buch}} = 8 y_1$ and the pointwise triangle inequality splits $|\Delta(\1_{\Pset};[X,2X];q,a)|$ into $O((\log X)^{O_A(1)})$ pieces $\Delta_j$, each bounded independently. Whenever a piece admits a divisor window $[a_{\mathrm{lo}}, a_{\mathrm{hi}}] \subseteq [0,\theta]$ of width $> 4\eta_{\mathrm{int}}$, greedily multiplying primes $\le X^{2\eta_{\mathrm{int}}}$ of $q$ produces $q_1 \mid q$ with $q_1 \in [X^{a_{\mathrm{lo}}}, X^{a_{\mathrm{lo}} + 2\eta_{\mathrm{int}}}] \subset [X^{a_{\mathrm{lo}}}, X^{a_{\mathrm{hi}}}]$. Across all real $\varepsilon' \in (0, 1/50]$ and $\theta \in [\frac{1}{2}-\varepsilon_1, \frac{10}{19}-\varepsilon']$, \lean{M3FixedCert.m3_smooth_core_pieces} and \texttt{m3\_smooth\_vbounds\_pieces} verify width $> 4\eta_{\mathrm{int}}$ and every exponent inequality for:
+\begin{enumerate}
+\item \texttt{Prop~7.1} (\texttt{Lemma~8.10} up to $127/224$ + Zhang \texttt{Prop~8.2} with $a_z \in [\max(0,2\theta-1+16\varepsilon_1), \frac{4-7\theta-20\varepsilon_1}{5}]$);
+\item \texttt{Prop~7.3} ($J=4,5,6$, using \texttt{Prop~7.1} and unfactored \texttt{Prop~8.3});
+\item \texttt{Prop~7.2} and \texttt{Lemma~10.4} (aligned $y_1 > X^{2\varepsilon_1}$, correcting the harmless exponent typo $Q^{1/16} \to Q^{1/8}$ in~\cite[Section~10]{MaynardI});
+\item \texttt{Prop~7.4}/\texttt{Prop~11.1} via Lemma~\ref{lem:krough_smallM};
+\item Upgraded \texttt{VBounds} via Lemma~\ref{lem:vbounds_upgrade}, splitting $[y_1, z_1]$ at $N_{\mathrm{split}} := \max(y_1, X^{2\theta-1+9\varepsilon_1})$ between Proposition~\ref{prop:pascadi121} (upper) and Maynard~I \texttt{Prop~12.2} (lower). Note the exact boundary $2\theta - 1 < 1 - \frac{9}{5}\theta \iff \theta < \frac{10}{19}$.
+\end{enumerate}
+Partial summation transfers $\1_{\Pset}$ to $\1_{\Pset}\log$, and separating the at most one prime power $p^k = a$ ($k \ge 2$) gives
+\[
+\sum_{\substack{q \le x^\theta \\ (q,a)=1}} |\Delta(\Lambda - \1_{\Pset}\log; x; q, a)|
+\ll_a x^\theta + (\log x)\sum_{\substack{p^k \le x,\, k \ge 2 \\ p^k \neq a}} \tau(|p^k - a|) + \sum_{q \le x^\theta} \frac{x^{1/2}\log x}{\varphi(q)} \ll_a x^\theta + x^{1/2+o(1)},
+\]
+completing the proof of Theorem~\ref{thm:M3-A1}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:M3-A2}]
+(1) Since $I_1 = [0.0062, 0.0078]$ and $I_2 = [0.0450, 0.0470]$ are disjoint, every $q \in \mathcal{Q}_3^{\mathrm{fix}}(x)$ factors uniquely as $q = p_1 p_2 q_0$ with $(q_0, p_1 p_2)=1$. Under dyadic rescaling $n \sim y \in (x(\log x)^{-A-2}, x]$, $\theta' = \log_y Q \in [\frac{1}{2}-5\times 10^{-7}, 0.5255 + 5\times 10^{-7}]$, $\beta_1(y) \in [0.0062, 0.007801]$, and $\beta_2(y) \in [0.0450, 0.04701]$. With $\varepsilon_{\mathrm{core}} = 5\times 10^{-4}$ and $\varepsilon_1 = 5\times 10^{-7}$, \lean{M3FixedCert.m3_kfactor_pinfree_q3} embeds $\theta'$ into \texttt{m3\_smooth\_core\_pieces} and verifies universally that $Q_1 = p_1 p_2$ satisfies \texttt{Prop~8.2} and \texttt{Prop~11.1}, \texttt{Prop~12.2} covers $[y_1, 2\theta'-1+9\varepsilon_1]$ in two steps ($Q_1=p_2$, then $Q_1=p_1$), and Proposition~\ref{prop:pascadi121} covers $[2\theta'-1+9\varepsilon_1, z_1]$ in two steps ($Q_1=1$ on $[\cdot, 1/10]$, $Q_1=p_1 p_2$ on $[1/10, z_1]$). Lemmas~\ref{lem:vbounds_upgrade}--\ref{lem:krough_smallM} yield equidistribution. For the density, writing $P_j := \{p : \log_x p \in I_j\}$, unique factorization, the elementary union bound $\#\{q_0 \le Y : \forall p \mid q_0, p \notin P_1 \cup P_2\} \ge Y(1 - \sum_{p \in P_1 \cup P_2} p^{-1} - O(Y^{-1}))$, Mertens' second theorem, and $\frac{b-a}{b} \le \log(b/a) \le \frac{b-a}{a}$ yield (\texttt{m3\_kfactor\_pinfree\_q3}):
+\[
+\liminf_{x\to\infty}\frac{|\mathcal{Q}_3^{\mathrm{fix}}(x)|}{x^{0.5255}} \ge \left(1 - \frac{0.0016}{0.0062} - \frac{0.0020}{0.0450}\right)\frac{0.0016}{0.0078}\cdot\frac{0.0020}{0.0470} = \frac{15568}{2557035} = 0.00608830\dots > 0.0060.
+\]
+
+(2) For $k=3$, $\varepsilon \in (0, 5\times 10^{-5}]$ (resp.\ $k=4$, $\varepsilon \in (0, 5\times 10^{-6}]$), set $\theta_0 := \theta_k - \varepsilon$, $\varepsilon_1 := \varepsilon/10000$, $w := \varepsilon/2000$, $g_0 := 10 - 19\theta_0$, and take $I_1 = [g_0 - 100\varepsilon_1 - 2w, g_0 - 100\varepsilon_1 - w]$, $I_2 = [7g_0 - 800\varepsilon_1 - 2w, 7g_0 - 800\varepsilon_1 - w]$, and (for $k=4$) $I_3 = [49g_0 - 6000\varepsilon_1 - 2w, 49g_0 - 6000\varepsilon_1 - w]$. Under dyadic rescaling with $\epsilon_y \le \min(w, \varepsilon_1)$, \lean{M3FixedCert.m3_kfactor_strict_k3}, \texttt{m3\_kfactor\_strict\_k4\_ladder}, and \texttt{m3\_kfactor\_strict\_k4\_prop12\_1} certify strict inequalities across all real $(\varepsilon, \theta', \beta_1, \dots, \beta_{k-1})$ for the entire ladder ($k=3$: $\beta_2 \to \beta_1$; $k=4$: $\beta_3 \to \beta_1+\beta_2 \to \beta_2 \to \beta_1$), positive density via Mertens, and Proposition~\ref{prop:pascadi121}.
+
+For the model-level upper bound: let $q = p_1\cdots p_{k-1} q_0 \sim X^\theta$ ($\theta \ge 1/2$) have small primes $X^{s_1} \le \dots \le X^{s_{k-1}}$ and $P^-(q_0) > X^{(4-7\theta)/5}$. Setting $g := 10 - 19\theta$, each divisor $d = X^s$ in \texttt{Prop~12.2} covers $(2\theta-1-s, \frac{4-7\theta-s}{6})$; covering backward from $2\theta-1$ without gaps forces the next subset sum $d$ to satisfy $d \le g + 6 S$. By induction from $S_0 = 0$, the maximal gap-free reachable subset sum satisfies $S_j \le 7 S_{j-1} + g$, hence $S_{k-1} \le \frac{7^{k-1}-1}{6} g$. Since $P^-(q_0) > X^{(4-7\theta)/5}$, the Zhang \texttt{Prop~8.2} divisor in $(2\theta-1, \frac{4-7\theta}{5})$ must be a subset product of $\{p_1, \dots, p_{k-1}\}$, forcing $S_{k-1} \ge 2\theta - 1 \iff \theta \le \theta_k$.
+\end{proof}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\part{Uniform-in-\texorpdfstring{$a$}{a} Equidistribution Beyond \texorpdfstring{$1/2$}{1/2}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Pre-Poisson $u_a \pmod{q_a}$ Shift on $\mathscr{A}_6'$: Proof of Theorem~\ref{thm:M3-B1} and Corollary~\ref{cor:SecondPropPlus}}
+
+\subsection{Exact Single Squarefull Extraction and Reduction to \texorpdfstring{$\mathscr{A}_4, \mathscr{A}_5, \mathscr{A}_6$}{A\_4, A\_5, A\_6}}
+Set $Q := Q_a Q_b$, $T := RS$, so $QT = x^{1/2+\delta}$ ($\delta \ge -\varepsilon/100$). Following~\cite[Proof of Proposition~5.2, lines~2525--2531]{MaynardIII}, restricting to $\tau(q_a q_b r s) \le (\log x)^C$ incurs negligible error $\ll_A x/(\log x)^A$. Factor the \emph{full} product uniquely as $q_a q_b r s = q^\square q^{\notsquare}$ ($q^\square$ squarefull, $q^{\notsquare}$ squarefree, $(q^\square, q^{\notsquare})=1$), and define
+\[
+q_a^* := (q_a, q^{\notsquare}), \qquad q_b^* := (q_b, q^{\notsquare}), \qquad r^* := (r, q^{\notsquare}), \qquad s^* := (s, q^{\notsquare}), \qquad q_b' := q^\square q_b^*.
+\]
+Then $q_a^*, q_b^*, r^*, s^*, q^\square$ are pairwise coprime, $q_a^*, r^*, s^*$ are squarefree, $(q_a^*, q_b') = 1$, $(q_a^* q_b', r^* s^*) = 1$, and $q_a^* q_b' r^* s^* = q_a q_b r s$ identically. By~\cite[Lemma~7.4]{MaynardIII}, $q^\square > (\log x)^{C_0(A)}$ contributes negligibly; on $q^\square \le (\log x)^{C_0(A)} \le x^{o(1)}$, each $(q_a^*, q_b', r^*, s^*)$ arises from at most $\tau_4(q^\square) \le (\log x)^{3C}$ original tuples. Dissecting into $O((\log x)^4)$ dyadic ranges (and absorbing $x^{o(1)}$ into $\varepsilon$, relabeling $(q_a^*, q_b', r^*, s^*)$ as $(q_a, q_b', r, s)$), applying Cauchy--Schwarz in $(q,m)$ ($q := q_a q_b'$), \texttt{lmm:GCD} ($T_0 \le N/((\log x)^{C_1} Q)$, valid since $N \ge Q x^{2\delta+5\varepsilon} \ge Q x^{4.98\varepsilon}$), \texttt{lmm:Fourier}, \texttt{lmm:Simplify}, and \texttt{lmm:AlternativeCauchy}~\cite[Sections~8--9]{MaynardIII} yields an $8$-dimensional GCD polytope ($T_2 \le T_1 \le T/T_0$, $R/(T_0 D_1) \le R' \le \min(R, E_1)$, $E_1 S_1 \asymp T_1$, $S_1 \le S$, $H \ll x^{o(1)} N Q T_0 T_1 T_2 / x$, $1 \le D_2 \le D_3 \le 2 T_2$), reducing~\eqref{eq:BR03_conc} to
+\begin{equation}\label{eq:A4_target}
+\sum_{q_a \sim Q_a}\sum_{q_b' \sim Q_b}\sum_{t_0 \sim T_0} |\mathscr{A}_4| \ll \frac{N^3 T_0 T_1 T_2^2}{Q R' x^\varepsilon}.
+\end{equation}
+
+\subsection{Regime~A (Diag1+), Regime~B Diagonal (Diag2+), and Degenerate \texorpdfstring{$\mathscr{A}_6^{\mathrm{deg}}$}{A\_6 deg}}
+Write $q_0 := q t_0 \sim Q T_0 \le N/(\log x)^{C_1}$. Both \texttt{m3\_br03\_diag\_and\_deg} (under~\eqref{eq:BR03_hyp}) and \texttt{m3\_secondprop\_plus\_all\_ratios} (under~\eqref{eq:SecondPropPlus_hyp}) verify $s \ge 6\delta + 10\varepsilon$ and $r + s < n$ (i.e.\ $T < N$).
+\begin{enumerate}
+\item \emph{Regime~A ($S_1 \le (N/(Q T_0))^{2/3}$):} By~\cite[Lemma~8.8]{MaynardIII},
+\[
+\mathscr{A}_4 \ll \frac{x^{o(1)} N}{Q T_0 S_1} \sum_{\substack{t_2 \sim T_2 \\ (t_2, q_0)=1}} \sum_{(c,t_2)=1} n_{c;t_2} \sum_{(b,q_0)=1}\Biggl|\sum_{\substack{n_2 \sim N \\ n_2 \overline{b'_{t_2}} \equiv b \pmod{q_0} \\ (n_2, d_2 t_2)=1}} \overline{\alpha'_{n_2}} e\!\left(\frac{b'_{t_2} c \overline{n_2 q_0}}{t_2}\right)\Biggr|^2 + O(x^{-10}).
+\]
+When $h_3 t_2 \neq h_2 t_3$, $n_{c;t_2}^{(h_1 \neq 0)} \ll x^{o(1)} H^2 S_1$; orthogonality gives $\sum_{t_2 \sim T_2}\sum_{n_2 \equiv n_3 (t_2 q_0)} 1 \ll N T_2 + N^2/q_0$, yielding Terms~(1)--(2). When $h_3 t_2 = h_2 t_3$, coprimality forces $S_1 = 1$, $h_2 = h_3$, $t_2 = t_3$, giving $n_{c;t_2}^{(h_1 = 0)} \ll x^{o(1)} H T_1 / T_2$ and Terms~(3)--(4). All four log-ratios against~\eqref{eq:A4_target} are $\le -\varepsilon$.
+
+\item \emph{Regime~B ($S_1 > (N/(Q T_0))^{2/3} > 2$):} By~\cite[Lemma~9.4]{MaynardIII},~\eqref{eq:A4_target} reduces to
+\begin{equation}\label{eq:A56_target}
+\sum_{q_a \sim Q_a}\sum_{q_b' \sim Q_b}\sum_{t_0 \sim T_0} (|\mathscr{A}_5| + |\mathscr{A}_6|) \ll \frac{\mathcal{T}}{x^{3\varepsilon}}, \qquad \mathcal{T} := \frac{N^4 T_0^2 T_1^2 T_2^2}{Q^2 R'^2}.
+\end{equation}
+\emph{Diagonal $\mathscr{A}_5$:} As in~\cite[Section~8]{MaynardIII}, $s_1 = s_1'$, $t_2 = t' e_2$, $t_3 = t' e_3$, and $h_2 e_1' - h_2' e_1 = e_2 \ell$, $h_3 e_1' - h_3' e_1 = e_3 \ell$.
+\begin{itemize}
+\item For $\ell = 0$: $e_1 = e_1'$, $h_2 = h_2'$, $h_3 = h_3'$, outer count $\ll x^{o(1)} q_0 S_1 H^2 T_2^2$. Möbius-inverting $(n_2,t_2)=(n_3,t_3)=1$, applying 1D Poisson to $n_2, n_3$ and \texttt{lmm:InverseCompletion} to $n_1', n_1$, and using $\sum_{|\ell_1| \le L_1} \gcd(\alpha_0 \ell_1 + M, q_0) \le \tau(q_0)(2 L_1 + q_0) \ll (\log x)^5 q_0$ (as $T < N$) gives $\mathscr{A}_5'(\ell=0) \ll x^{o(1)} N^3 / q_0^2$, yielding Term~(5) ($\le -3\varepsilon$).
+\item For $\ell \neq 0$: in the 4-fold Fourier completion~\cite[Section~8]{MaynardIII}, the Ramanujan linear form has coprime coefficients $\alpha_0 = \overline{s_1}$ and $\alpha_3$ on $\ell_1$ and $\ell_3$, with $2 L_1 + q_0, 2 L_3 + q_0 \ll (\log x)^5 q_0$ (as $T < N$). Summing $\ell_1$ first (Way~A) gives $\mathscr{A}_5' \ll x^{o(1)}(\ell, t')(\frac{N^3}{q_0^2 t'} + N t')$; summing $\ell_3$ first (Way~B) gives $\mathscr{A}_5' \ll x^{o(1)}(\ell, t')(\frac{N^2 s_1}{q_0 t'} + N s_1)$. Taking $\min(\text{Way~A}, \text{Way~B})$ at $q_0 t' \le N$ vs.\ $q_0 t' > N$ yields $\mathscr{A}_5'(\ell \neq 0) \ll x^{o(1)}(\ell, t')(\frac{N^3}{q_0^2} + N S_1)$. With outer count $x^{o(1)} q_0 H^3 T_1 T_2$, this gives Terms~(6)--(7) (both $\le -3\varepsilon$).
+\end{itemize}
+
+\item \emph{Degenerate $\mathscr{A}_6^{\mathrm{deg}}$ ($k_2' = 0$ or $k_3' = 0$):} In $\mathscr{A}_6$, $k_0' = e_1' s_1'(h_2 t_3 - h_3 t_2) - e_1 s_1(h_2' t_3 - h_3' t_2) = k_2' t_3 - k_3' t_2 \neq 0$, so at most one of $k_2', k_3'$ vanishes; assume $k_3' = 0, k_2' \neq 0$. Bounding $|S(k_0, \widetilde{k_0}; q_0)| \le \tau(q_0) q_0^{1/2} \gcd(k_0', q_0)^{1/2}$ factors the four $\ell$-sums in~\cite[Lemma~8.11]{MaynardIII}. For squarefree $t_i = d_i' w_i$ ($d_i' := \gcd(k_i', t_i)$), twisted multiplicativity gives
+\[
+\frac{N}{q_0 t_i}\sum_{|\ell_i| \le L_i} |S(k_i, \ell_i \overline{q_0}; t_i)| \ll x^{o(1)}\Bigl(\frac{N d_i'}{q_0 t_i} + \Bigl(\frac{t_i}{d_i'}\Bigr)^{1/2}\Bigr) =: x^{o(1)} F(d_i'),
+\]
+while $\ell_1, \ell_1'$ each give $\ll x^{o(1)} S_1^{1/2}$, yielding (after summing $q_0$ via~\eqref{eq:mod_avg} below):
+\begin{equation}\label{eq:A6_twisted}
+\sum_{q_a, q_b', t_0} \mathscr{A}_6 \ll x^{o(1)} (Q T_0)^{3/2} S_1 \sum_{e_1, e_1', s_1, s_1', t_2, t_3, h_2, h_3, h_2', h_3'}^* F(d_2') F(d_3').
+\end{equation}
+On $k_3' = 0, k_2' \neq 0$, $F(d_3') \ll N/q_0$ and $d_2' \le \gcd(|h_2 h_3' - h_2' h_3|, t_2)$ ($h_2 h_3' \neq h_2' h_3$). Fixing $(e_1', s_1', h_3, h_2, h_2')$ ($O(T_1 H^3)$ choices) fixes $(e_1, s_1, h_3')$ in $\le x^{o(1)}$ ways; $t_3 \equiv h_3 t_2 \overline{h_2} \pmod{e_1}$ gives $O(T_2/E_1 + 1)$ choices per $t_2$, and $\sum_{t_2 \sim T_2} F(d_2') \ll x^{o(1)} T_2(T_2^{1/2} + \frac{N}{Q T_0 T_2})$. Dividing by $\mathcal{T}$ yields the four ratios \texttt{Deg14a--15b}, all $\le -3\varepsilon$.
+\end{enumerate}
+
+\subsection{Order-B Outer Count and Proof of Corollary~\ref{cor:SecondPropPlus}}
+On non-degenerate $\mathscr{A}_6^{\mathrm{nondeg}}$ ($k_0' k_2' k_3' \neq 0$), dissect $d_2' \sim D_2, d_3' \sim D_3$ ($1 \le D_2 \le D_3 \le 2 T_2$ WLOG by $2 \leftrightarrow 3$ symmetry) and count outer tuples in \emph{Order~B}:
+\begin{enumerate}
+\item Fix $h_2, h_3, h_2', h_3' \sim H$ ($O(H^4)$) and $t_2, t_3 \sim T_2$ ($O(T_2^2)$).
+\item Since $s_1, s_1' > 1$ and $(h_2 t_3 - h_3 t_2, s_1) = (h_2' t_3 - h_3' t_2, s_1') = 1$, both expressions are nonzero, so $e_1 \mid (h_2 t_3 - h_3 t_2)$ and $e_1' \mid (h_2' t_3 - h_3' t_2)$ give $\le x^{o(1)}$ choices of $(e_1, e_1')$.
+\item Fix $d_3' \mid t_3$ ($\le \tau(t_3) \le x^{o(1)}$ choices) and $s_1 \sim S_1$ ($O(S_1)$ choices).
+\item Since $d_3' \mid t_3$ and $(h_3 e_1', t_3)=1$, $d_3' \mid (h_3 e_1' s_1' - h_3' e_1 s_1)$ fixes $s_1' \pmod{d_3'}$ uniquely, leaving $O(S_1/D_3 + 1) \asymp S_1/\mathrm{sav}$ choices where $\mathrm{sav} := \min(S_1, D_3)$.
+\end{enumerate}
+Step~2 uses only $(h,t)$ and step~4 fixes $(e_1, e_1', s_1, d_3')$ before counting $s_1'$, so the $(e_1, e_1')$ divisor savings and $\mathrm{sav} = \min(S_1, D_3)$ are completely compatible. Substituting the count $x^{o(1)} H^4 T_2^2 S_1(S_1/D_3 + 1)$ into~\eqref{eq:A6_twisted} and dividing by $\mathcal{T}$ yields the 6 ratios Terms~(8)--(13), all $\le -3\varepsilon$ under~\eqref{eq:SecondPropPlus_hyp} (\lean{M3UniformCert.m3_secondprop_plus_all_ratios}), proving Corollary~\ref{cor:SecondPropPlus}. \qed
+
+\subsection{Pre-Poisson \texorpdfstring{$u_a \pmod{q_a}$}{u\_a mod q\_a} Cauchy--Schwarz: Proof of Theorem~\ref{thm:M3-B1}}
+Now assume~\eqref{eq:BR03_hyp}. Set $q_b^{\mathrm{eff}} := q_b' t_0$, so $q_0 = q_a q_b^{\mathrm{eff}}$ with $(q_a, q_b^{\mathrm{eff}}) = 1$, $q_a$ squarefree, and squarefull part of $q_b^{\mathrm{eff}}$ equal to $q^\square \le x^{o(1)}$. Setting $u \equiv n_1 \overline{b_{e_1 s_1}} \pmod{q_0}$, \cite[eq.~(8.22)]{MaynardIII} factors as
+\[
+\mathscr{A}_6' = \sum_{u \pmod{q_0}^*} e\!\left(\frac{k_0 \overline{u}}{q_0}\right) H_1(u) H_1'(u) H_2(u) H_3(u),
+\]
+where $H_1(u) := \sum_{n_1 \equiv u b_1 (q_0),\, (n_1, e_1 s_1)=1} \psi(n_1/N) e(k_1 \overline{n_1}/s_1)$ (with $\supp(\psi) \subset (1/2, 5/2)$), and analogously for $H_1', H_2, H_3$. Assume WLOG $d_2' \le d_3'$.
+
+\emph{Step 1 (CRT split and $u_a$-Cauchy--Schwarz):} Writing $u \equiv u_a q_b^{\mathrm{eff}}\overline{q_b^{\mathrm{eff}}} + u_b q_a \overline{q_a} \pmod{q_0}$, $|e(k_0 \overline{q_b^{\mathrm{eff}}}\overline{u_a}/q_a)| = 1$. Cauchy--Schwarz over $u_a \pmod{q_a}^*$ with $m := (u_b' - u_b) \bmod q_b^{\mathrm{eff}}$ gives
+\begin{equation}\label{eq:BR03_CS}
+|\mathscr{A}_6'|^2 \le \varphi(q_a)\sum_{m=0}^{q_b^{\mathrm{eff}}-1} \widetilde{T}(m),
+\end{equation}
+where $\widetilde{T}(m) := \sum_{u_a (q_a)^*}\sum_{(u_b(u_b+m), q_b^{\mathrm{eff}})=1} e(\frac{k_0 \overline{q_a}(\overline{u_b} - \overline{u_b+m})}{q_b^{\mathrm{eff}}}) \prod_{i \in \{1,1',2,3\}} H_i(u)\overline{H_i(u')}$ ($u' \equiv u + m q_a \overline{q_a} \pmod{q_0}$).
+
+\emph{Step 2 (Diagonal $m=0$):} $|H_i(u)| \ll N/q_0$ gives $\widetilde{T}(0) \ll \varphi(q_0)(N/q_0)^8$, hence
+\begin{equation}\label{eq:BR03_diag}
+\sqrt{\varphi(q_a)\widetilde{T}(0)} \ll \frac{N^4}{q_0^3 (q_b^{\mathrm{eff}})^{1/2}} \asymp N^4 Q^{-3} Q_b^{-1/2} T_0^{-7/2}.
+\end{equation}
+
+\emph{Step 3 (Off-diagonal $1 \le m < q_b^{\mathrm{eff}}$, $j$-pairing, and 4-fold Poisson):} For each $i \in \{1,1',2,3\}$, $n_i' - n_i \equiv 0 \pmod{q_a}$ and $n_i' - n_i \equiv m b_i \pmod{q_b^{\mathrm{eff}}}$ force $n_i' - n_i = \delta_i(m, j_i) := q_a(r_i(m) + j_i q_b^{\mathrm{eff}})$, with $r_i(m) \in \{1,\dots,q_b^{\mathrm{eff}}-1\}$ uniquely fixed by $q_a r_i(m) \equiv m b_i \pmod{q_b^{\mathrm{eff}}}$. On $n_i, n_i' \in (N/2, 5N/2)$, $0 < |\delta_i(m,j_i)| < 2N$ (never zero since $q_b^{\mathrm{eff}} \nmid m b_i$), so $|j_i| \le J := \lceil 2N/q_0 \rceil$. Möbius-inverting $(n_1(n_1+\delta_1), e_1) = 1$ via $f_1, f_1^* \mid e_1$, $h_1 := \lcm(f_1, f_1^*)$ (and identically for $i=1'$), and applying 1D Poisson summation to $n_1 \pmod{q_0 h_1 s_1}$, $n_1' \pmod{q_0 h_1' s_1'}$, $n_2 \pmod{q_0 t_2}$, $n_3 \pmod{q_0 t_3}$ yields:
+\begin{itemize}
+\item From $u_a \pmod{q_a}^*$: the Ramanujan sum $c_{q_a}(Z)$ ($|c_{q_a}(Z)| \le \gcd(Z, q_a)$), where $Z \equiv \ell_1 b_1\overline{h_1 s_1} + \ell_1' b_1'\overline{h_1' s_1'} + \ell_2 b_2'\overline{t_2} + \ell_3 b_3'\overline{t_3} \pmod{q_0}$ with $(b_2'\overline{t_2}, q_a) = 1$.
+\item From $u_b \pmod{q_b^{\mathrm{eff}}}^*$: a complete exponential sum $K_{q_b^{\mathrm{eff}}}(Z; m)$ bounded via Bombieri--Weil~\cite{Bombieri1966} at $p \nmid m k_0' q^\square$ (including Salié at $Z \equiv 0 \pmod p$) and trivially by $p$ at $p \mid m k_0'$:
+\begin{equation}\label{eq:Kqb}
+|K_{q_b^{\mathrm{eff}}}(Z; m)| \ll x^{o(1)} (q_b^{\mathrm{eff}})^{1/2} \gcd(m, q_b^{\mathrm{eff}})^{1/2} \gcd(k_0', q_b^{\mathrm{eff}})^{1/2}.
+\end{equation}
+\item From each squarefree $r \in \{s_1, s_1', t_2, t_3\}$: the complete sum $\mathcal{K}_r(\ell; \delta)$ factors over $p \mid r$, bounded by $2\gcd(\ell, p)$ for $p \mid d_i'$, by $\gcd(\ell, p)$ for $p \nmid k,\, p \mid g_i := \gcd(\delta_i, r/d_i')$, and by $4 p^{1/2}$ for $p \nmid k\delta$ by Bombieri--Weil (including the Salié term $\ell \equiv 0 \pmod p$, which is $\Theta(p^{1/2})$).
+\end{itemize}
+
+\emph{Step 4 (Decoupling $(m, j_1, j_1', j_3)$ and support-restricted bijective $(m, j_2)$ cancellation):} Take absolute values inside all sums, bound $|K_{q_b^{\mathrm{eff}}}(Z; m)|$ by~\eqref{eq:Kqb}, and keep $\gcd(\alpha_2 \ell_2 + M', q_a)$ solely on the $\ell_2$-sum ($d_2' \le d_3'$). Since $(d_2' g_2, q_a) = (\alpha_2, q_a) = 1$, CRT yields $\sum_{|\ell_2| \le L_2} \gcd(\ell_2, d_2' g_2)\gcd(\alpha_2 \ell_2 + M', q_a) \ll x^{o(1)}(L_2 + d_2' g_2 q_a)$, giving $B_2(g_2(m, j_2)) \ll x^{o(1)}[(t_2/(d_2' g_2))^{1/2} + \frac{N}{q_0} q_a (d_2' g_2/t_2)^{1/2}]$ independent of $(\ell_1, \ell_1', \ell_3, j_1, j_1', j_3)$.
+
+For each fixed $m$, the remaining sums over $(\ell_1, j_1)$, $(\ell_1', j_1')$, and $(\ell_3, j_3)$ factor completely. For $j_1$, $\#\{|j_1| \le J : g_1 \mid \delta_1(m, j_1)\} \le 2J/g_1 + 1$ uniformly in $m$ (as $(q_a q_b^{\mathrm{eff}}, s_1) = 1$); both $+1$ contributions satisfy $(s_1/g_1)^{1/2} \le \frac{N}{q_0} s_1^{1/2}$ and $\frac{N}{q_0}(g_1/s_1)^{1/2} \le \frac{N}{q_0} s_1^{1/2}$, yielding uniformly in $m$:
+\begin{equation}\label{eq:j13_bounds}
+\sum_{|j_1| \le J} F_1(g_1) \ll x^{o(1)}\frac{N}{q_0}\Bigl(S_1^{1/2} + \frac{N}{q_0 S_1^{1/2}}\Bigr), \qquad
+\sum_{|j_3| \le J} B_3(g_3) \ll x^{o(1)}\frac{N}{q_0}\Bigl[\Bigl(\frac{T_2}{D_3}\Bigr)^{1/2} + \frac{N}{q_0}\Bigl(\frac{D_3}{T_2}\Bigr)^{1/2}\Bigr],
+\end{equation}
+and identically for $j_1'$. Pulling~\eqref{eq:j13_bounds} outside $\sum_{m=1}^{q_b^{\mathrm{eff}}-1}$ leaves
+\[
+\sum_{m=1}^{q_b^{\mathrm{eff}}-1} \gcd(m, q_b^{\mathrm{eff}})^{1/2} \sum_{\substack{|j_2| \le J \\ 0 < |\delta_2(m, j_2)| < 2N}} B_2(g_2(m, j_2)).
+\]
+Set $x_2 := \delta_2(m, j_2)/q_a = r_2(m) + j_2 q_b^{\mathrm{eff}}$. Since $(q_a b_2', q_b^{\mathrm{eff}}) = 1$, $x_2 \bmod q_b^{\mathrm{eff}}$ uniquely determines $m$, hence $j_2$; thus $(m, j_2) \mapsto x_2$ is an injection into $\{x_2 \in \Z : 0 < |x_2| < 2N/q_a,\; q_b^{\mathrm{eff}} \nmid x_2\}$, with $d_m := \gcd(m, q_b^{\mathrm{eff}}) = \gcd(x_2, q_b^{\mathrm{eff}})$ coprime to $g_2 \mid w_2$. The count of \emph{nonzero} integers $0 < |x_2| < 2N/q_a$ divisible by $d_m g_2$ is at most $2\lfloor 2N/(q_a d_m g_2)\rfloor \le 4N/(q_a d_m g_2)$ (\emph{zero $+1$ spike}). Using $N/q_a = q_b^{\mathrm{eff}} N/q_0$ gives
+\begin{equation}\label{eq:mj2_bound}
+\sum_{m=1}^{q_b^{\mathrm{eff}}-1} \gcd(m, q_b^{\mathrm{eff}})^{1/2} \sum_{\substack{|j_2| \le J \\ 0 < |\delta_2| < 2N}} B_2(g_2)
+\ll x^{o(1)} q_b^{\mathrm{eff}}\frac{N}{q_0}\Bigl[\Bigl(\frac{T_2}{D_2}\Bigr)^{1/2} + \frac{N}{q_0} q_a \Bigl(\frac{D_2}{T_2}\Bigr)^{1/2}\Bigr].
+\end{equation}
+
+\emph{Step 5 (Algebraic closure via Lean~4):} For any fixed outer tuple ($k_0' \neq 0$), any divisor $d_1 \mid q_b'$ with $q_b' \sim Q_b$ satisfies $d_1 \le 2 Q_b$ (so $\#\{q_b' \sim Q_b : d_1 \mid q_b'\} \le 2 Q_b/d_1$, zero $+1$) and identically for $t_0 \sim T_0$, giving
+\begin{equation}\label{eq:mod_avg}
+\sum_{q_a \sim Q_a}\sum_{q_b' \sim Q_b}\sum_{t_0 \sim T_0} \gcd(k_0', q_b' t_0)^{1/4} \le 4 Q_a Q_b T_0 \sum_{d \mid k_0'} \tau(d) d^{-3/4} \ll x^{o(1)} Q T_0.
+\end{equation}
+Combining~\eqref{eq:mod_avg} with Order~B (ratio prefactor $(Q^7 T_0^3 T_1^2 T_2^4 S_1^2 R'^2)/(x^4\,\mathrm{sav})$ against $\mathcal{T}$), the diagonal~\eqref{eq:BR03_diag} (conservatively with $\mathrm{sav} \ge 1$) and the square root of $\varphi(q_a)(q_b^{\mathrm{eff}})^{1/2}\cdot\eqref{eq:j13_bounds}\cdot\eqref{eq:mj2_bound}$ (prefactor $N^4 Q^{-3} Q_b^{1/2} T_0^{-5/2}$ before square root, 3 Salié terms $\{S_a, S_b, S_c\}$, 4 product terms $\{P_1, P_2, P_3, P_4\}$) match verbatim all 37 linear inequalities certified in \lean{M3UniformCert.m3_br03_diag_and_deg}, \texttt{m3\_br03\_offdiag\_r1} (Regime~R1: $D_3 \le S_1$, $\mathrm{sav} = D_3$), and \texttt{m3\_br03\_offdiag\_r2} (Regime~R2: $D_3 \ge S_1$, $\mathrm{sav} = S_1$), all $\le -3\varepsilon$. This proves Theorem~\ref{thm:M3-B1}. \qed
+
+\section{Two-Phase Kernel-Vector 2D Engine with Exact Inclusion-Exclusion}
+
+\begin{proposition}[Two-Phase Kernel-Vector Uniform-in-$a$ Engine for $\nu \in {[0.16, 0.51]}$]\label{prop:BR02}
+Fix constants $\nu \in [0.16, 0.51]$, $K = 20$, $A' > 0$, $B_0 \ge 3$, $k_{\max} \in \{1,\dots,9\}$, $\delta'_+ \in (0, 2\times 10^{-3}]$, $\varepsilon_0 \in (0, 10^{-6}]$, $c_{\mathrm{margin}} > 0$, and $[\nu_{2,-}, \nu_{2,+}] \subset (0,\nu)$ with $\gamma_{\min} := \nu - \nu_{2,+} > 0$, $\gamma_{\max} := \nu - \nu_{2,-}$, $c_{\mathrm{req}} := 2\delta'_+ + \gamma_{\max} + \varepsilon_0$. Let $X$ be sufficiently large, $Q = X^{1/2+\delta'}$ ($\delta' \in [-10^{-4}, \delta'_+]$), $N \asymp X^\nu$, $M \asymp X^{1-\nu}$ ($MN \asymp X$), $|\alpha(m)| \le \tau(m)^K$ on $m \sim M$, and real $\psi \in C_c^\infty((1/2, 5/2))$ with $\|\psi^{(j)}\|_\infty \ll ((j+1)\log X)^{j B_0}$.
+
+Let $\mathcal{F} \subseteq [Q, 2Q]$ have excised subset $|\mathcal{F}_{\mathrm{exc}}| \ll_{K,A'} Q(\log X)^{-A'-2^{K+1}-2}$ such that every $q \in \mathcal{F}\setminus\mathcal{F}_{\mathrm{exc}}$ has $q_{\mathrm{sqf}} \le Y_{\mathrm{sqf}} := (\log X)^{2A'+2^{K+2}+4}$ and a canonically assigned coprime factorization $q \mapsto (q_1, q_2)$ ($q = q_1 q_2$) satisfying:
+\begin{itemize}
+\item[(F1)] $(q_1, q_2) = 1$, $q_1$ squarefree, $q_{\mathrm{sqf}} \mid q_2$, $q_2 \in [X^{\nu_{2,-}}, X^{\nu_{2,+}}]$, $P^-(q_1) \ge Z_1(X) \ge \exp((\log X)^{1/2})$.
+\item[(F2)] Threshold $g_1 = X^{c_{g_1}} \ge 1$ (either $g_1 \le P^-(q_1)$ so $g = 1$ only, or general $g_1$) with
+\[
+2 c_{g_1} > c_{\mathrm{req}} + c_{\mathrm{margin}}, \qquad c_{g_1} > 2\delta'_+ + \varepsilon_0 + c_{\mathrm{margin}}, \qquad \gamma_D := \nu - (\nu_{2,+} + c_{g_1}^{\mathrm{eff}}) > 0,
+\]
+where $c_{g_1}^{\mathrm{eff}} := 0$ if $g_1 \le P^-(q_1)$ and $c_{g_1}^{\mathrm{eff}} := c_{g_1}$ otherwise.
+\item[(F3)] For every $1 \le g < g_1$, pairwise coprime $(r_1, r_1', D)$ ($r_1 = q_1/g, r_1' = q_1'/g, D = g q_2$), $0 < |\ell| \le 2 X^{c_{\mathrm{req}}}/g$, $q_{\mathrm{bad}} := q_{\mathrm{sqf}}\prod_{p \mid D,\, p \nmid q_{\mathrm{sqf}},\, p \le 2^{k_{\max}}} p$, $h_n^* := \gcd(\ell, r_1 D/q_{\mathrm{bad}})$, $\widetilde{d}_1 := q_{\mathrm{bad}} h_n^*$:
+\begin{enumerate}
+\item \emph{(Phase~1)} There is a pairwise coprime factorization $r_1' = d_1'\cdots d_{s_1}'$ ($s_1 \ge 1$; $d_1^{\mathrm{tot}} := \widetilde{d}_1 d_1'$, $d_j^{\mathrm{tot}} := d_j'$ for $2 \le j \le s_1$) such that for all $1 \le j \le s_1$,
+\begin{equation}\label{eq:BR02_P1}
+\log_X d_j^{\mathrm{tot}} < \log_X D - 10^{-4}, \qquad 2^{-j-1}\bigl(2\nu - \log_X D - \log_X d_j^{\mathrm{tot}}\bigr) \ge c_{\mathrm{req}} + c_{\mathrm{margin}}.
+\end{equation}
+\item \emph{(Phase~2)} For every divisor $U_{\mathrm{pull}} = \prod_{j=1}^{s_1} u_j^*$ of $M_{\mathrm{base}} := r_1 D / \widetilde{d}_1$ with $\log_X u_j^* \le \frac{1}{2}(\log_X D + \log_X d_j^{\mathrm{tot}}) + 10^{-6}$, the squarefree remainder $M_{\mathrm{rem}} := M_{\mathrm{base}}/U_{\mathrm{pull}}$ admits $0 \le s_2 \le k_{\max} - s_1$ and a pairwise coprime factorization $M_{\mathrm{rem}} = d_{s_1+1}\cdots d_{s_1+s_2} \cdot d_{\mathrm{last}}$ satisfying
+\begin{equation}\label{eq:BR02_P2}
+\begin{aligned}
+2^{-(s_1+i)}\bigl(\nu - \log_X d_{s_1+i}\bigr) &\ge c_{\mathrm{req}} + c_{\mathrm{margin}} \qquad (1 \le i \le s_2), \\
+2^{-(s_1+s_2+1)}\min\!\bigl(\log_X d_{\mathrm{last}},\; 2\nu - \log_X d_{\mathrm{last}}\bigr) &\ge c_{\mathrm{req}} + c_{\mathrm{margin}}.
+\end{aligned}
+\end{equation}
+\end{enumerate}
+\end{itemize}
+Then
+\[
+\sum_{q \in \mathcal{F}} \sup_{(a,q)=1} \Biggl|\sum_{mn \equiv a \pmod q} \alpha(m)\psi\!\left(\frac{n}{N}\right) - \frac{1}{\varphi(q)}\sum_{(mn,q)=1}\alpha(m)\psi\!\left(\frac{n}{N}\right)\Biggr| \ll_{K,A',B_0,\dots} \frac{X}{(\log X)^{A'}}.
+\]
+\end{proposition}
+
+\begin{proof}
+\emph{Step A--B (Shiu excision and $(q_2, m)$-Cauchy--Schwarz):} By Shiu's theorem~\cite{Shiu1980}, $\mathcal{F}_{\mathrm{exc}}$ contributes $\ll_{K,A'} X(\log X)^{-A'}$. Dissecting $(q_1, q_2)$ into $O((\log X)^2)$ dyadic boxes $q_2 \sim Q_2',\, q_1 \sim Q_1'$ and replacing $\1_{(m,q_1 q_2)=1}$ by $\1_{(m,q_2)=1}$ in the main term (error $\ll_K X(\log X)^{2^K+1}/Z_1(X)$), Cauchy--Schwarz over $(q_2, m)$ with smooth majorant $W_0 \in C_c^\infty((1/2, 5/2))$ reduces the claim to showing for every $A'' > 0$:
+\begin{equation}\label{eq:Sigma123}
+|\Sigma_1 - 2\operatorname{Re}\Sigma_2 + \Sigma_3| \ll_{A''} \frac{X^{1+\nu}}{Q_2'}(\log X)^{-A''}.
+\end{equation}
+
+\emph{Step C (1D Poisson in $m$, $\ell = 0$ cancellation, and $\Sigma_2^{(\ell \neq 0)}$ Weil saving):} In $\Sigma_1$, set $g := (q_1, q_1')$, $r_1 := q_1/g$, $r_1' := q_1'/g$, $D := g q_2$, $L := r_1 r_1' D$, $b := a'\overline{a} \pmod D$. 1D Poisson in $m \pmod L$ gives cutoff $L_0(g) X^{\varepsilon_0}$ with $L_0(g) = L/M \le 2 X^{2\delta'_+ + \gamma_{\max}}/g$. Set $\mathcal{M}_0 := \frac{\varphi(q_2)}{q_1 q_1' q_2^3} M N^2 \widehat{W_0}(0)\widehat{\psi}(0)^2$.
+\begin{itemize}
+\item In $\Sigma_3$, \texttt{lmm:TrivialCompletion} gives $\mathcal{M}_0$ plus errors $\ll \frac{N^2}{Q_2'} X^{o(1)} + \frac{X^{1+o(1)}}{Q_2'} \ll \frac{X^{1+\nu}}{Q_2'} X^{-0.16+o(1)}$.
+\item In $\Sigma_2$, \texttt{lmm:TrivialCompletion} on $n'$ gives $\frac{N\widehat{\psi}(0)}{q_1' q_2} + O(Q^{-1} X^{o(1)})$. 1D Poisson in $m \pmod q$ ($q = q_1 q_2 \sim Q$) yields the $\ell = 0$ term $\frac{\varphi(q_1)}{q_1}\mathcal{M}_0 + O(\frac{X^{1+o(1)}}{Q_2'})$, plus $1 \le |\ell| \le L_2 := \frac{Q}{M} X^{\varepsilon_0} \asymp X^{\nu+\delta'-1/2+\varepsilon_0}$ (empty for $\nu \le 0.495$). When $L_2 \ge 1$, 1D Poisson in $n \pmod q$ + Weil's bound ($q_{\mathrm{sqf}} \le Y_{\mathrm{sqf}}$) bounds the $n$-sum by $\ll X^{o(1)}(N + Q X^{\varepsilon_0}) Q^{-1/2}\gcd(\ell, q)^{1/2}$. Multiplying by $\frac{M}{q}$, $\frac{N}{q_1' q_2}$, and summing over $q_2, q_1, q_1', \ell$ (using $\frac{M}{Q}\sum_{1 \le |\ell| \le L_2}\gcd(\ell,q)^{1/2} \ll X^{\varepsilon_0 + o(1)}$) yields
+\[
+|\Sigma_2^{(\ell \neq 0)}| \ll \frac{X^{1+\nu}}{Q_2'}\cdot X^{\varepsilon_0 + o(1)}\frac{Q^{1/2}(N + Q X^{\varepsilon_0})}{X}
+\ll \frac{X^{1+\nu}}{Q_2'}\left(X^{\nu - \frac{3}{4} + \frac{1}{2}\delta'_+ + \varepsilon_0 + o(1)} + X^{-\frac{1}{4} + \frac{3}{2}\delta'_+ + 2\varepsilon_0 + o(1)}\right)
+\ll \frac{X^{1+\nu}}{Q_2'} X^{-1/5}.
+\]
+\item In $\Sigma_1(\ell=0)$, dropping $(n,r_1)=(n',r_1')=1$ and applying 1D Poisson in $n' \pmod D$ yields $\frac{\varphi(g)}{g}\mathcal{M}_0$ plus error $\ll \frac{X^{1+\nu}}{Q_2'}(\frac{\log X}{Z_1} + X^{-\gamma_{\min}+o(1)})$. Since $\frac{\varphi(q_1)}{q_1}, \frac{\varphi(g)}{g} = 1 + O(\frac{\log X}{Z_1})$, the entire $\ell = 0$ residual satisfies~\eqref{eq:Sigma123}.
+\end{itemize}
+
+\emph{Step D (CRT phase, large-$g$ Minkowski bound, and small-$g$ zero-Case-II setup):} Normalize $\psi$ so $\|\psi\|_\infty \le 1$. By CRT on $(r_1, r_1', D)$,
+\begin{equation}\label{eq:Sigma1_lneq0}
+\Sigma_1^{(\ell \neq 0)} \ll \frac{X^{1+2\delta'_++\varepsilon_0+o(1)}}{Q_2'} \sum_{1 \le g \le 2 X^{c_{\mathrm{req}}+o(1)}} \frac{\sup |J_2(g)|}{g^2},
+\end{equation}
+where $J_2 := \sum_{(n,n') \in \Lambda_D} A_0(n) B_0(n')$, $\Lambda_D := \{(n,n') \in \Z^2 : n' \equiv b n \pmod D\}$, $A_0(n) := \psi(n/N)\1_{(n,r_1 D)=1} e(\frac{c_1 \bar{n}}{r_1} + \frac{c_2 \bar{n}}{D})$, and $B_0(n') := \psi(n'/N)\1_{(n',r_1')=1} e(\frac{c_1'\overline{n'}}{r_1'})$. For $g \ge g_1$, a Minkowski-reduced basis $(v_1, v_2)$ of $\Lambda_D$ gives $\#(\Lambda_D \cap [N/2, 5N/2]^2) \ll N^2/D \ll X^{\nu+\gamma_{\max}}/g$ if $\lambda_2 \le 3.3 N$ (Case~I) and $\le 4N$ if $\lambda_2 > 3.3 N$ (Case~II); by (F2), both contribute $\ll \frac{X^{1+\nu}}{Q_2'} X^{-c_{\mathrm{margin}}+o(1)}$. For $1 \le g < g_1$, (F2) gives $D = g q_2 \le N X^{-\gamma_D}$, so $\lambda_2 \le \frac{2}{\sqrt{3}} D/\lambda_1 < 1.16 N X^{-\gamma_D} \ll N$: Case~II never occurs, and $\#(\Lambda_D \cap B) = (\alpha^2+o(1)) N^2/D$ on every box $B$ of side $\alpha N$ ($\alpha \in [2,4]$). It suffices to prove $|J_2| \ll \frac{N^2}{D} X^{-(c_{\mathrm{req}} + \frac{1}{2} c_{\mathrm{margin}})+o(1)}$.
+
+\emph{Step E (Phase~1: $s_1$ kernel-vector 2D Weyl--van der Corput steps):} Define $\Gamma_1 := \{(u,v) \in \Lambda_D : \widetilde{d}_1 \mid u,\; d_1' \mid v\}$ and $\Gamma_j := \{(u,v) \in \Lambda_D : d_j' \mid v\}$ ($2 \le j \le s_1$). Writing $v = bu + kD$, $\widetilde{d}_1 \mid u$ has index $\widetilde{d}_1$ and $(D, d_1') = 1$ gives index $d_1'$, so $\det(\Gamma_j) = D d_j^{\mathrm{tot}}$ for all $1 \le j \le s_1$. A Minkowski shortest nonzero vector $w_j = (u_j, v_j) \in \Gamma_j$ satisfies $\|w_j\| \le (2/\sqrt{3})^{1/2}(D d_j^{\mathrm{tot}})^{1/2} < D X^{-4\times 10^{-5}}$ (by~\eqref{eq:BR02_P1}), forcing $u_j \neq 0$ and $v_j \neq 0$ (as $u_j = 0 \implies D d_j' \mid v_j$ and $v_j = 0 \implies D \mid u_j$ since $(b,D)=1$). Set $H_j := \lfloor N/\|w_j\|\rfloor$. Iterating $s_1$ steps of 2D Weyl--van der Corput along $w_j \in \Lambda_D$ (preserving the factored form $S_j(\mathbf{h}) = \sum_{(n,n')\in\Lambda_D} A_j(n;\mathbf{h}) B_j(n';\mathbf{h})$ supported in $(N/2,5N/2)^2$) produces diagonal terms whose $2^j$-th roots save $2^{-j-1}(2\nu - \log_X D - \log_X d_j^{\mathrm{tot}}) \ge c_{\mathrm{req}} + c_{\mathrm{margin}}$, plus the average over $1 \le h_j < H_j$ of $|S_{s_1}(\mathbf{h}_1)|$.
+
+Because $r_1' = \prod_{j=1}^{s_1} d_j'$ with $d_j' \mid v_j$, every reciprocal phase $e(\pm c_{1,p}'\overline{n'+\Delta_{\boldsymbol{\epsilon}}'}/p)$ for $p \mid r_1'$ cancels identically, \emph{while the coprimality indicator $\1_{p \nmid (n' + \Delta_{\boldsymbol{\epsilon}}')}$ survives}. Likewise on $n$: every phase mod $p^e \| \widetilde{d}_1$ and mod every accidental-pullout prime $p \mid u_j^* := \gcd(u_j, M_{\mathrm{base}}/\prod_{i<j} u_i^*)$ cancels identically, leaving its coprimality indicator intact. Since $u_j^* \mid u_j$ and $0 < |u_j| \le \|w_j\|$, $\log_X u_j^* \le \frac{1}{2}(\log_X D + \log_X d_j^{\mathrm{tot}}) + 10^{-6}$, and $U_{\mathrm{pull}} = \prod_{j=1}^{s_1} u_j^*$ is independent of $\mathbf{h}_1$.
+
+\emph{Step F (Exact inclusion-exclusion on $n'$-indicators and shifted 1D Poisson mod $D e$):} After Phase~1, $B_{s_1}(n';\mathbf{h}_1) = W_{\mathbf{h}_1}^{(2)}(n') G_{\mathbf{h}_1}(n')$ and $A_{s_1}(n;\mathbf{h}_1) = W_{\mathbf{h}_1}^{(1)}(n) G_{\mathrm{elim},1}(n) F_{\mathrm{rem},\mathbf{h}_1}(n)$, where
+\[
+G_{\mathbf{h}_1}(n') := \prod_{p \mid r_1'}\prod_{\boldsymbol{\epsilon}\in\{0,1\}^{s_1}} \1_{p \nmid (n'+\Delta_{\boldsymbol{\epsilon}}')}
+= \prod_{p \mid r_1'}\Bigl(1 - \sum_{r \in \mathcal{B}_p}\1_{n' \equiv r \pmod p}\Bigr)
+= \sum_{e \mid r_1'} \mu(e) \sum_{r \in \mathcal{B}_e} \1_{n' \equiv r \pmod e},
+\]
+with $|\mathcal{B}_p| \le 2^{s_1}$. Because $P^-(r_1') \ge Z_1(X) \ge \exp((\log X)^{1/2})$ gives $\omega(r_1') \le (\log X)^{1/2}$, $\sum_{e \mid r_1'} |\mathcal{B}_e| \le (1 + 2^{s_1})^{\omega(r_1')} = X^{o(1)}$. Since $(e, D) = 1$, CRT combines $n' \equiv bn \pmod D$ and $n' \equiv r \pmod e$ into $n' \equiv e\bar{e}bn + D\bar{D}r \pmod{De}$; 1D Poisson in $n' \pmod{De}$ yields
+\[
+\sum_{\substack{n' \equiv b n \pmod D \\ n' \equiv r \pmod e}} W_{\mathbf{h}_1}^{(2)}(n')
+= \frac{1}{De}\sum_{k \in \Z} \widehat{W_{\mathbf{h}_1}^{(2)}}\!\left(\frac{k}{De}\right) e\!\left(\frac{k\bar{e}bn}{D} + \frac{k\bar{D}r}{e}\right).
+\]
+Set $\varepsilon_2 := \min(\gamma_D/2, 10^{-7})$ and $K_e := \lfloor \frac{De}{N} X^{\varepsilon_2} \rfloor \ge 0$. Integrating by parts $R := \lceil 200/\varepsilon_2\rceil + 2$ times, the tail $|k| > K_e$ satisfies $(K_e+1)^{1-R} < (\frac{De}{N} X^{\varepsilon_2})^{1-R}$ (valid even for $K_e = 0$), cancelling $(De/N)^{R-1}$ and giving $\ll X^{-199}$. For $|k| \le K_e$: $k = 0$ gives $\ll N/(De) \le N/D$, and $1 \le |k| \le K_e$ gives $\ll \frac{1}{De}\cdot K_e \cdot N \le X^{\varepsilon_2} \le \frac{N}{D} X^{-\gamma_D/2} < \frac{N}{D}$ (since $N/D \ge X^{\gamma_D}$). Summing over all $X^{o(1)}$ pairs $(e,r)$ gives
+\begin{equation}\label{eq:StepF_collapse}
+|S_{s_1}(\mathbf{h}_1)| \ll X^{o(1)}\frac{N}{D}\sup_{\alpha \in \R}\bigl|\widetilde{S}_{s_1}(\mathbf{h}_1; \alpha)\bigr| + O(X^{-195}),
+\end{equation}
+where $\widetilde{S}_{s_1}(\mathbf{h}_1;\alpha) := \sum_{n \in \Z} W_{\mathbf{h}_1}^{(1)}(n) e(\alpha n) G_{\mathrm{elim},1}(n) F_{\mathrm{rem},\mathbf{h}_1}(n)$.
+
+\emph{Step G (Phase~2: 1D $A^{s_2}$, exact inclusion-exclusion on $P_{\mathrm{elim}}$, uniform shifted Poisson mod $d \cdot d_{\mathrm{last}}$, and Bombieri--Weil):} Fix $\mathbf{h}_1$ and $\alpha \in \R$. Apply $s_2$ steps of 1D Weyl--van der Corput along $d_{s_1+1}, \dots, d_{s_1+s_2}$ (saving $2^{-(s_1+i)}(\nu - \log_X d_{s_1+i}) \ge c_{\mathrm{req}} + c_{\mathrm{margin}}$; if $s_2 \ge 1$ the first step removes $e(\alpha n)$, leaving $\alpha' = 0$, else $\alpha' = \alpha$). Let $k := s_1 + s_2 \le k_{\max}$ and $P_{\mathrm{elim}} := \rad(\widetilde{d}_1 U_{\mathrm{pull}} d_{s_1+1}\cdots d_{s_1+s_2}) = \rad(r_1 D / d_{\mathrm{last}})$, which is squarefree and coprime to $d_{\mathrm{last}}$ (since $q_{\mathrm{sqf}} \mid q_{\mathrm{bad}} \mid \widetilde{d}_1$). Expanding the surviving $n$-indicator gives
+\begin{align*}
+G_{\mathrm{elim}}(n) &= \sum_{d \mid P_{\mathrm{elim}}} \mu(d)\sum_{a \in \mathcal{A}_d} \1_{n \equiv a \pmod d}, \\
+\sum_{d \mid P_{\mathrm{elim}}} |\mathcal{A}_d| &\le (1 + 2^k)^{\omega(P_{\mathrm{elim}})} \le (1 + 2^{k_{\max}})^{(1+o(1))\frac{2\log X}{\log\log X}} = X^{o(1)}.
+\end{align*}
+For each $(d, a)$, since $(d, d_{\mathrm{last}}) = 1$, 1D Poisson summation mod $d\cdot d_{\mathrm{last}}$ yields
+\[
+\mathcal{I}_{d,a}(\mathbf{h};\alpha') = \frac{1}{d\cdot d_{\mathrm{last}}}\sum_{m \in \Z}\widehat{W_{\mathbf{h}}^{(1)}}\!\left(\frac{m}{d\cdot d_{\mathrm{last}}} - \alpha'\right) e\!\left(\frac{m\overline{d_{\mathrm{last}}}a}{d}\right) K_{d_{\mathrm{last}}}(m\bar{d}; \mathbf{h}).
+\]
+For every $p \mid d_{\mathrm{last}}$ ($p > 2^k$, $p \nmid \prod_{r=1}^{s_1} u_r \prod_{i=1}^{s_2} d_{s_1+i}$, $\beta_p \not\equiv 0 \pmod p$), whenever $p \nmid \prod_{r=1}^k h_r$ the group-algebra element $P(T) := \prod_{r=1}^k (1 - T^{\Delta_r}) \in \Z[\F_p]$ has $\widehat{P}(t) \neq 0$ for all $t \in \F_p^\times$ and $\widehat{P}(0)=0$, so $P$ has a nonzero integer coefficient $c_a$ with $0 < |c_a| \le 2^{k-1} < p$, hence $c_a \not\equiv 0 \pmod p$. Thus Bombieri's Weil bound~\cite{Bombieri1966} yields uniformly in $m, d$:
+\[
+|K_{d_{\mathrm{last}}}(m\bar{d};\mathbf{h})| \le (2^{k+2})^{\omega(d_{\mathrm{last}})} d_{\mathrm{last}}^{1/2} \prod_{r=1}^k \gcd(d_{\mathrm{last}}, h_r)^{1/2}.
+\]
+Set $\varepsilon_3 := \min(c_{\mathrm{margin}}/10, 10^{-7})$.
+\begin{itemize}
+\item \emph{Central band $|\frac{m}{d d_{\mathrm{last}}} - \alpha'| \le X^{\varepsilon_3}/N$:} at most $1 + \frac{2 d d_{\mathrm{last}}}{N} X^{\varepsilon_3}$ integers $m$ contribute $\ll X^{\varepsilon_3+o(1)}(\frac{N}{d d_{\mathrm{last}}^{1/2}} + d_{\mathrm{last}}^{1/2})\prod_{r=1}^k \gcd(d_{\mathrm{last}}, h_r)^{1/2}$ ($1/d \le 1$ in the first term, and $d$ cancels identically in the second).
+\item \emph{Tail $|\frac{m}{d d_{\mathrm{last}}} - \alpha'| > X^{\varepsilon_3}/N$:} integrating by parts $R' := \lceil 200/\varepsilon_3\rceil + 2$ times with $|K_{d_{\mathrm{last}}}| \le d_{\mathrm{last}}$, the $\le 4$ boundary integers right outside the central band ($|m - \lfloor \alpha' d d_{\mathrm{last}}\rfloor| \le J_0 + 1$, $J_0 := \lfloor \frac{d d_{\mathrm{last}}}{N} X^{\varepsilon_3}\rfloor$) each contribute $\ll \frac{N}{d}((\log X)^{B_0} X^{-\varepsilon_3})^{R'} \ll X^{-197}$, while $j \ge J_0 + 2$ cancels $(d d_{\mathrm{last}}/N)^{R'-1}$ and gives $\ll d_{\mathrm{last}}(\log X)^{R' B_0} X^{-(R'-1)\varepsilon_3} \ll X^{-197}$.
+\end{itemize}
+Summing over all $X^{o(1)}$ pairs $(d, a)$, averaging $\gcd(d_{\mathrm{last}}, h_r)^{1/2}$ over $1 \le h_r < H_r$ (zero $+1$ since $h_r \ge 1$), substituting into~\eqref{eq:StepF_collapse}, and taking $2^{s_2}$-th and $2^{s_1}$-th roots saves $\ge c_{\mathrm{req}} + 0.9 c_{\mathrm{margin}}$ by~\eqref{eq:BR02_P1}--\eqref{eq:BR02_P2}, proving Proposition~\ref{prop:BR02}.
+\end{proof}
+
+\section{Proofs of Theorems~\ref{thm:M3-B3} and~\ref{thm:M3-B4}}
+
+\begin{lemma}[Siegel--Walfisz for Heath--Brown Subproducts and Uniform Prime-Power Transfer]\label{lem:HB_bridges}
+\leavevmode
+\begin{enumerate}
+\item In Heath--Brown's identity~\cite{HeathBrown1982} with parameter $K \in \{5, 10\}$ after dyadic dissection and \texttt{lmm:Separation}, any separated convolution $\alpha_n$ ($n \sim N \ge y^{0.29}$) of $t \le 2K$ factors carrying $1, \log, \mu$ satisfies Maynard~III's Siegel--Walfisz condition.
+\item For any $Q \le x^{1/2 + 10^{-2}}$ and $A > 0$, $\sum_{q \le Q}\sup_{(a,q)=1} |\Delta(\Lambda - \1_{\Pset}\log;x;q,a)| \ll_A x/(\log x)^A$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) By pigeonhole, some factor $v^* \in \mathcal{I}^* \subseteq [V^*, 2V^*]$ has $V^* \ge N^{1/(2K)} \ge y^{0.014}$. Conditioning on the complementary product $r = n/v^*$, for $q_{\mathrm{SW}} > (\log y)^{2A'}$ the trivial $O(\log y)$-bounded count gives $\ll (V^*/q_{\mathrm{SW}} + 1 + V^*/\varphi(q_{\mathrm{SW}}))\log y \ll_{A'} V^*(\log V^*)^{-A'}$, while for $q_{\mathrm{SW}} \le (\log y)^{2A'}$ classical Siegel--Walfisz for $1, \log, \mu$ applies. Choosing $A' = A + 2^{2K} + 2$ and summing over $r$ yields the claim.
+
+(2) For $k = 2$, $p^2 \equiv a \pmod q$ has at most $2\tau(q)$ roots mod $q$, contributing $\ll (\log x)\sum_{q \le Q}\tau(q)(x^{1/2}/q + 1) \ll x^{0.51+o(1)}$. For $k \ge 3$, $\ll x^{1/3}$ prime powers contribute $\ll Q x^{1/3}\log x \ll x^{5/6+0.01}\log x$. The main-term prime powers contribute $\ll x^{1/2}(\log x)^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:M3-B3}]
+Set $\delta_0 = 10^{-3}$, $\eta_0 = 6\times 10^{-5}$. Reducing via Bombieri--Vinogradov and Brun--Titchmarsh to dyadic scales $X = y \in (x(\log x)^{-A-2}, x]$, $q \sim Q = y^{1/2+\delta'}$ gives $\delta' \in [-10^{-7}, \delta'_+]$ ($\delta'_+ = 1.001\times 10^{-3}$) and $P^+(q) \le y^{\eta'}$ ($\eta' = 6.1\times 10^{-5}$).
+
+\emph{Part~I (Type~II covering and Zero-Type-III $K=5$ collapse):} With $\varepsilon = 10^{-5}$, \lean{M3UniformCert.m3_br03_smooth_continuum_delta1e3} certifies that \texttt{prpstn:MainProp} (greedy $R \in [y^{0.096-\eta'}, y^{0.096}]$) covers $[0.4073, U_{\mathrm{top}}]$ ($U_{\mathrm{top}} > 0.4968$), and Theorem~\ref{thm:M3-B1} (greedy $s \in [0.0070, 0.0070+\eta']$, $q_b \in [0.0880, 0.0880+\eta']$, $q_a \in [\nu - 0.0906, \nu - 0.0906+\eta']$) covers every real $\nu \in [0.295, 0.408]$ with overlap $> 0.0007$. By Lemma~\ref{lem:HB_bridges}(1), all subproducts in $[0.295, U_{\mathrm{top}}]$ are eliminated. Applying Heath--Brown with $K=5$, every rough factor has $a_\ell \le 1/5 + o(1) < W := U_{\mathrm{top}} - 0.295 > 0.2018$. Grouping all rough variables and smooth variables $\le W$ into $S$, greedy $S$-padding forces every subset sum $\sigma_I$ of the remaining smooth variables $b_1 \ge \dots \ge b_r > W$ to satisfy $\sigma_I + S \le 0.295$ or $\sigma_I \ge U_{\mathrm{top}}$, while trivial Type~I$_1$ forces $b_1 \le \frac{1}{2}+\delta'_+$. Since $5W > 1$, $r \le 4$, and \lean{M3UniformCert.m3_hb_collapse_zero_typeIII} proves that every surviving tuple has $b_1$ in \texttt{High} ($[0.4968, 0.50101]$) or \texttt{Quarter} ($[0.2484, 0.2548]$).
+
+\emph{Part~II (Rankin excision and \texttt{BR02}):} Sandwich $n_1 \sim X^{b_1}$ via \texttt{lmm:Partition}. Write $q = q_{\mathrm{sqf}} q_{\mathrm{sm}} q_{\mathrm{med}}$ ($p \mid q_{\mathrm{sm}} \iff p \le Z_1(X) := \exp((\log X)^{1/2})$). Excising $q_{\mathrm{sqf}} > Y_{\mathrm{sqf}}$ (count $\ll Q Y_{\mathrm{sqf}}^{-1/2}$) and $q_{\mathrm{sqf}} q_{\mathrm{sm}} > X^{\nu_{2,-}}$ (by Rankin's trick at $\sigma = 1 - \frac{1}{2\log Z_1}$, count $\ll Q \exp(-c_1\sqrt{\log X})$) leaves moduli admitting canonical greedy splittings satisfying (F1). Because $P^+(q) \le X^{\eta'}$, greedy packing loses at most $\eta'$ per bin, and \lean{M3UniformCert.m3_smooth_delta1e3_part2_continuum} certifies all hypotheses of Proposition~\ref{prop:BR02} (including $+10^{-6}$ pullout pads per Phase-1 step and $\Sigma_2$ Weil saving $< -1/5$) universally on \texttt{High} ($q_1 \in [X^{0.020}, X^{0.020+\eta'}]$, $c_{g_1}=0.013$, $s_1=1, s_2=0$) and \texttt{Quarter} ($q_2 \in [X^{\nu - 2.35\times 10^{-3}}, X^{\nu - 2.35\times 10^{-3}+\eta'}]$, $c_{g_1}=2.22\times 10^{-3}$, $s_1=2$, $s_2 \in \{0,1\}$). Lemma~\ref{lem:HB_bridges}(2) + partial summation completes Theorem~\ref{thm:M3-B3}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:M3-B4}]
+For both Family~A and Family~B, $I_1, I_2, I_3, I_4$ are pairwise disjoint and strictly below $q_{0,\mathrm{lo}}$ (\lean{M3UniformCert.m3_m5_pinfree_families_and_density}), giving unique canonical factorization $q = p_1 p_2 p_3 p_4 q_0$. On dyadic scales ($\epsilon_y \le 10^{-8}$, $\delta' \in [-10^{-8}, \delta_0+10^{-8}]$, $\beta_i(y) \in [a_i, (1+10^{-8}) b_i]$) with Heath--Brown $K=10$:
+\begin{enumerate}
+\item \texttt{prpstn:MainProp} ($R = p_2$) and three steps of Corollary~\ref{cor:SecondPropPlus} ($\varepsilon_{\mathrm{sec}} = 2\times 10^{-5}$, $(Q_2, Q_3) \in \{(p_1, p_2), (p_3, p_1), (p_4, p_1)\}$, keeping $q_0 \mid Q_1$) cover $[L_{\mathrm{cov}}, U_{\mathrm{top}}]$ with $L_{\mathrm{cov}} \le 0.353$ and $U_{\mathrm{top}} \ge 0.4993$. Together with Type~I$_1$, Type~I$_2$ (\texttt{lmm:DoubleDivisor}), and Type~III (\texttt{prpstn:Triple} with $Q = p_1 p_2 p_3 p_4, R = q_0$, $M_{\mathrm{III}} \ge 0.164$), \lean{M3UniformCert.m3_hb_k10_five_boxes} classifies every surviving tuple into one of five boxes: \texttt{4C} ($b_1 \in [U_{\mathrm{top}}, \frac{1}{2}+\delta'_+]$), \texttt{6A} ($b_3 \in [U_{\mathrm{top}}/3, (1-U_{\mathrm{top}})/3]$), \texttt{4A} ($b_2 \in [U_{\mathrm{top}}/2, (1-U_{\mathrm{top}})/2]$), \texttt{5A} ($b_1 \in [(4U_{\mathrm{top}}-1)/3, 1-\frac{4}{3} U_{\mathrm{top}}]$), and \texttt{4B} ($b_1 \in [(1-L_{\mathrm{cov}})/2, 2-3U_{\mathrm{top}}-M_{\mathrm{III}}]$).
+\item Excising only $q_{\mathrm{sqf}} > Y_{\mathrm{sqf}}$, since $P^-(q_1) \ge X^{a_1} \ge X^{0.0234} \gg Z_1(X)$, we have $g = 1$ only ($D = q_2$) and $\widetilde{d}_1$ divides only $q_0$. Box \texttt{4C} ($q_1=p_1, s_1=1, s_2=0$) is certified universally in \lean{M3UniformCert.m3_m5_pinfree_families_and_density}. Boxes \{\texttt{6A}, \texttt{4A}, \texttt{5A}, \texttt{4B}\} (\texttt{6A}: $q_1=p_1 p_2 p_3 p_4, s_1=3$; \texttt{4A}: $q_1=p_1 p_3 p_4, s_1=2$; \texttt{5A}/\texttt{4B}: $q_1=p_2 p_3, s_1=1$) are certified across all reachable pullout subsets $U_{\mathrm{pull}} \subseteq \{p_1,p_2,p_3,p_4\}$ and the entire closed continuum $q_0' \in [\max(0, q_{0,\mathrm{lo}}-\rho_{0,\max}), q_{0,\mathrm{hi}}]$ in pure \texttt{fractions.Fraction} arithmetic by \texttt{code/verify\_m3\_exact\_rational.py}.
+\item Unique factorization, the elementary union bound on $q_0$, Mertens' theorem, and the Prime Number Theorem (for $q_0 = p_5 \in (Y/2, Y]$) yield all stated lower densities and pure-$5$-prime coefficients (asserted in both Lean~4 and Python), and identically for the balanced $m=3$ $\tau_4$ corollary ($s_1=2$, $q_1 = p_1 p_2$, $q_2 = q_0$). Lemma~\ref{lem:HB_bridges}(2) completes the proof. \qedhere
+\end{enumerate}
+\end{proof}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Honest Remaining Obstructions Toward Full Classical Elliott--Halberstam}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+Although Parts~I and~II establish unconditional improvements on both fixed-$a$ and uniform-$a$ fronts, two irreducible cliffs remain before full classical $\mathrm{EH}(\theta < 1)$ on all moduli:
+\begin{enumerate}
+\item \emph{Prime moduli $q = p$:} Both Part~I (Proposition~\ref{prop:pascadi121} and \texttt{Prop~12.2}) and Part~II (Theorem~\ref{thm:M3-B1} and Proposition~\ref{prop:BR02}) require nontrivial modulus factorizations. For unfactored prime moduli $q = p$, Maynard~I leaves an irreducible balanced $4$-factor $(1/4)^4$ wall for fixed $a$ (where dispersion loses $x^\delta$ whenever $N \le Q$), while for uniform $a(p)$ the quadratic-character obstruction $\chi_{p_0}$ saturates single-prime Type~II at $\theta = 1/2$.
+\item \emph{Dispersion ceilings as $\theta \to 1$:} In Part~I, smooth fixed-$a$ $|\Delta|$ stops at $10/19$ where \texttt{Prop~12.2} meets Zhang \texttt{Prop~8.2}; pushing toward $9/17$ requires improving Section~16 itself. In Part~II, pushing substantially beyond $\theta = 0.501$ requires breaking the $q_b \ge 12 s$ scaling in Theorem~\ref{thm:M3-B1} via spectral/bilinear cancellation on the $u_b$-sum $K_{q_b^{\mathrm{eff}}}(Z; m)$.
+\end{enumerate}
+
+\section*{Acknowledgments}
+This working preprint was prepared with interactive AI assistance (Google Gemini / Antigravity) together with independent read-only adversarial verification passes by OpenAI Codex and Anthropic Claude models, which caught several concrete analytic and arithmetic issues during drafting prior to release. All remaining errors are solely the author's responsibility. Independent scrutiny and mathematical critiques from the community are warmly welcomed.
+
+\begin{thebibliography}{99}
+\bibitem{Bombieri1965} E.~Bombieri, \emph{On the large sieve}, Mathematika \textbf{12} (1965), 201--225.
+\bibitem{Bombieri1966} E.~Bombieri, \emph{On exponential sums in finite fields}, Amer.\ J.\ Math.\ \textbf{88} (1966), 71--105.
+\bibitem{DI1982} J.-M.~Deshouillers and H.~Iwaniec, \emph{Kloosterman sums and Fourier coefficients of cusp forms}, Invent.\ Math.\ \textbf{70} (1982), 219--288.
+\bibitem{HeathBrown1982} D.~R.~Heath-Brown, \emph{Prime numbers in short intervals and a generalized Vaughan identity}, Canad.\ J.\ Math.\ \textbf{34} (1982), 1365--1377.
+\bibitem{KimSarnak2003} H.~H.~Kim, \emph{Functoriality for the exterior square of $\mathrm{GL}_4$ and the symmetric fourth of $\mathrm{GL}_2$}, with Appendix~2 by H.~H.~Kim and P.~Sarnak, J.\ Amer.\ Math.\ Soc.\ \textbf{16} (2003), 139--183.
+\bibitem{MaynardI} J.~Maynard, \emph{Primes in arithmetic progressions to large moduli~I: Fixed residue classes}, Mem.\ Amer.\ Math.\ Soc.\ \textbf{306} (2025), no.~1542; \texttt{arXiv:2006.06572}.
+\bibitem{MaynardIII} J.~Maynard, \emph{Primes in arithmetic progressions to large moduli~III: Uniform residue classes}, Mem.\ Amer.\ Math.\ Soc.\ \textbf{306} (2025), no.~1544; \texttt{arXiv:2006.08250}.
+\bibitem{Pascadi2025} A.~Pascadi, \emph{On the exponents of distribution of primes and smooth numbers}, \texttt{arXiv:2505.00653v2} (2025).
+\bibitem{Shiu1980} P.~Shiu, \emph{A Brun--Titchmarsh theorem for multiplicative functions}, J.\ Reine Angew.\ Math.\ \textbf{313} (1980), 161--170.
+\bibitem{Stadlmann2025} J.~Stadlmann, \emph{On primes in arithmetic progressions and bounded gaps between many primes}, Adv.\ Math.\ \textbf{468} (2025), 110190; \texttt{arXiv:2309.00425v3}.
+\end{thebibliography}
+
+\end{document}

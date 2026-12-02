@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+title: "Primes in Arithmetic Progressions to Large Moduli Beyond 21/40 (Fixed Residue) and Beyond 1/2 with Uniform Residue Classes"
+message: "If you use this preprint, explainer, exact rational certifier, or Lean 4 formalization, please cite it as below. Dual-licensed: code/ and lean/ under MIT; paper/, EXPLAINER.md, and docs/ under CC-BY-4.0 (see LICENSE)."
+type: software
+authors:
+  - family-names: Myung
+    given-names: Woojae
+    email: wmyung@snu.ac.kr
+    affiliation: "Department of Neuropsychiatry, Seoul National University Bundang Hospital, 82 Gumi-ro, 173beon-gil, Bundang-gu, Seongnam 13620, Republic of Korea"
+repository-code: "https://github.com/wmyung/primes-in-ap-large-moduli"
+license-url: "https://github.com/wmyung/primes-in-ap-large-moduli/blob/main/LICENSE"
+keywords:
+  - primes in arithmetic progressions
+  - Elliott-Halberstam conjecture
+  - large moduli
+  - Kloosterman sums
+  - spectral large sieve
+  - Weyl-van der Corput method
+  - Lean 4
+  - analytic number theory
+date-released: "2026-12-02"
+version: "1.0.0"
